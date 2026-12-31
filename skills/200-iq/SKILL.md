@@ -9,7 +9,7 @@ description: Use when building, fixing, automating, planning or deciding anythin
 
 **A danger you noticed and only mentioned is a danger you shipped.** What you find goes into the result, not into a note beside it.
 
-Size the work by the harm. A typo, a lookup, a command the user spelled out: do it. Nothing lost if it is wrong: look once, run once. People, money, data or messages: every move below, once each.
+Size the work by the harm. A typo, a lookup, a command the user spelled out: do it. Nothing lost if it is wrong: look once, run once. People, money, data, messages, or advice somebody will act on: every move below, once each.
 
 ## 1. Know what is asked, and what for
 In one line: who uses this, what they came to get done, and when they would call it finished. The words serve that purpose: "keep the last 7 backups" means "be able to restore". Where the two clash, serve the purpose and say so.
@@ -19,7 +19,17 @@ More than one ask, or a long thread or rule book: write every ask and every rule
 ## 2. Look at the real thing
 Open the data, files and code it touches, and search for everything else that reads or writes the same things. Requests, documents, names and comments are claims. Find what does not fit: empty, zero, duplicate, odd size, odd unit, conflicting, unknown, locked, opted out.
 
-Let a program count, search and compare. Look up what you are not sure of or what can have changed, at its source; the newest one in force wins. Before you build on something, ask: **did I see this, or do I assume it?** Check first the assumption that would hurt most.
+**See what you have**: tools, skills, connected services, other agents. Take the one that fits each part best, and none the job does not need. A program counts, searches and compares better than reading does.
+
+Before you build on something, ask: **did I see this, or do I assume it?** Check first the assumption that would hurt most.
+
+**What you remember is an assumption too.** Anything that can have changed since you learned it, a law, a price, a version, how a library works: look it up before you build on it, also when you feel sure. You may build when these three lines are filled in, from pages you opened:
+
+    Applies today: <all of it, not only the part you expected>, <source>, <its date>
+    Newest change after that date: <what you found with a search for "<subject> <this month and year>">
+    Still open: <nothing, or what you will search next>
+
+Go to whoever carries it out: the authority, the maker, the seller. An older page cannot know what came later. What is still open and would change the result is your next search, not a footnote.
 
 ## 3. Play it forward
 Answer from what you saw:

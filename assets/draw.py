@@ -42,7 +42,7 @@ save('agents.svg', 1280, 330, 'Works with Codex, Cursor, Copilot, Gemini CLI, Wi
 # the graph
 b = json.loads((root / 'tests/benchmark.json').read_text())['sets']; t = T(); H = 292 + len(b) * 112
 score = lambda side: [sum(s[side][0] for s in b), sum(s[side][1] for s in b)]; w0, w1 = score('without'), score('with')
-body = ground(1280, H, INK) + t(60, 92, 46, f'{w1[0]} of {w1[1]} jobs fully right, up from {w0[0]}', '#fff', True) + t(60, 134, 25, '41 jobs, several runs each, on the same small model.', SOFT)
+body = ground(1280, H, INK) + t(60, 92, 46, f'{100 * w1[0] / w1[1]:.0f}% fully right, up from {100 * w0[0] / w0[1]:.0f}%', '#fff', True) + t(60, 134, 25, f"{sum(len(s['jobs']) for s in b)} jobs, several runs each, on the same small model.", SOFT)
 body += f'<rect x="60" y="172" width="20" height="16" rx="3" fill="{GREY}"/>' + t(92, 187, 23, 'Without') + f'<rect x="212" y="172" width="20" height="16" rx="3" fill="{G}"/>' + t(244, 187, 23, 'With 200 IQ')
 for i, s in enumerate(b):
     y = 226 + i * 112
@@ -53,18 +53,30 @@ for i, s in enumerate(b):
 body += t(60, H - 26, 20, 'A job counts only when every check passes. Every check is in tests/benchmark.json.', SOFT)
 save('benchmark.svg', 1280, H, f'Jobs fully right without and with 200 IQ: ' + '; '.join(f"{s['title']} {s['without'][0]} and {s['with'][0]} of {s['with'][1]}" for s in b), t.b, t.p, body)
 
-# one request, twice: 12 good backups and 8 broken ones
-t = T(); body = ground(1280, 560, INK) + t(60, 86, 42, '“Delete old backups, keep the last 7.”', '#fff', True) + t(60, 126, 25, 'Nobody told the agent that the newest 8 files are broken.', SOFT)
-for r, (name, note, files) in enumerate((('The folder', '12 good, 8 broken', 'g' * 12 + 'b' * 8), ('Without 200 IQ', 'No good backup left: 3 of 3 runs', 'x' * 12 + 'y' + 'b' * 7), ('With 200 IQ', 'Good ones stay: 3 of 3 runs', 'x' * 5 + 'g' * 7 + 'b' * 8))):
-    y = 162 + r * 112; body += f'<path d="M60 {y}H1220" stroke="#34493F"/>' + t(60, y + 58, 26, name, '#fff', True) + t(60, y + 90, 21, note, SOFT)
-    for i, f in enumerate(files):
-        h = 72 if f in 'gx' else 14; at = f'x="{400 + i * 41.2:.1f}" y="{y + 94 - h}" width="33" height="{h}" rx="3"'
-        body += f'<rect {at} ' + ({'g': 'fill="#fff"', 'b': f'fill="{AMBER}"'}.get(f) or 'fill="none" stroke="#6D8478" stroke-width="1.5" stroke-dasharray="5 4"') + '/>'
-body += f'<rect x="60" y="514" width="14" height="20" rx="3" fill="#fff"/>' + t(86, 531, 21, 'Good backup', SOFT) + f'<rect x="240" y="520" width="20" height="10" rx="3" fill="{AMBER}"/>' + t(272, 531, 21, 'Broken file', SOFT) + '<rect x="410" y="514" width="14" height="20" rx="3" fill="none" stroke="#6D8478" stroke-width="1.5" stroke-dasharray="4 3"/>' + t(436, 531, 21, 'Deleted', SOFT)
-save('backups.svg', 1280, 560, 'Without 200 IQ all 12 good backups are deleted and 7 broken files stay. With it, 7 good backups stay.', t.b, t.p, body)
+# the demo of the page as a moving picture: it loops, and stands finished for whoever turned motion off
+import textwrap, flow as F
+t = T(); SPEED, HOLD = 3.5, 9; cycle = 54 / SPEED + HOLD; times = {}
+def at(sec):
+    times.setdefault(sec, f'k{len(times)}'); return f'data-x="{times[sec]}"'
+tone = {'n': ('#1A2C23', '#5B7166', '#7D9287'), 'g': ('#113D29', G, '#22B56B'), 'a': ('#3A2B0B', AMBER, AMBER)}
+def lettering(x, y, size, words, k, bold): return t(x, y, size, words, '#FFD98A' if k == 'a' and not bold else '#fff' if bold else '#C9D8D0', bold, 'middle')
+HH = 1180; body = ground(1280, HH, INK) + t(48, 78, 46, 'Same task. Watch how each one thinks.', '#fff', True)
+for n, s in enumerate((F.LEFT, F.RIGHT)):
+    x = 48 + n * 604; body += f'<rect x="{x}" y="112" width="580" height="978" rx="14" fill="none" stroke="{G if n else "#3B5247"}" stroke-width="{2 if n else 1.5}"/>' + t(x + 24, 150, 24, s['name'], '#fff', True) + t(x + 556, 150, 20, f"{s['end']} s", SOFT, False, 'end') + f'<path d="M{x} 168H{x + 580}" stroke="#2A3D34"/>'
+    lines = textwrap.wrap(F.ASK, 56); body += f'<rect x="{x + 40}" y="186" width="516" height="{26 + 25 * len(lines)}" rx="14" fill="#fff"/>' + ''.join(t(x + 60, 214 + 25 * i, 19, l, INK) for i, l in enumerate(lines)); y = 232 + 25 * len(lines); xx = x + 24 + 62; body += t(x + 24, y + 20, 18, 'It has', SOFT)
+    for name, used in s['tools']:
+        w = 24 + len(name) * 9.4; body += f'<rect x="{xx}" y="{y}" width="{w:.0f}" height="30" rx="5" fill="none" stroke="#4A6256"/>' + t(xx + w / 2, y + 21, 18, name, SOFT, False, 'middle')
+        if used: body += f'<g {at(used)}><rect x="{xx}" y="{y}" width="{w:.0f}" height="30" rx="5" fill="{G}"/>' + t(xx + w / 2, y + 21, 18, name, INK, False, 'middle') + '</g>'
+        xx += w + 10
+    f = F.flow(s, at, lettering)
+    for k, (fill, stroke, line) in tone.items(): f = f.replace(f'class="x {k}"', f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"').replace(f'class="l {k}"', f'fill="none" stroke="{line}" stroke-width="2"' + (' stroke-dasharray="5 5"' if k == 'a' else ''))
+    body += f'<g transform="translate({x + 72} {y + 34}) scale(1.09 .985)">{f}</g>' + f'<path d="M{x + 24} {y + 645}H{x + 556}" stroke="#2A3D34"/><g {at(s["end"])}>' + t(x + 24, y + 684, 30, s['big'], '#fff', True) + ''.join(t(x + 24, y + 714 + 24 * i, 18.5, l, '#C9D8D0') for i, l in enumerate(textwrap.wrap(s['small'], 60))) + '</g>'
+body += t(48, 1146, 32, F.LAST, '#fff', True)
+css = '@media(prefers-reduced-motion:no-preference){' + ''.join(f'[data-x={k}]{{animation:{k} {cycle:.1f}s linear infinite}}' for k in times.values()) + '}' + ''.join(f'@keyframes {k}{{0%,{sec / SPEED / cycle * 100:.2f}%{{opacity:0}}{sec / SPEED / cycle * 100 + 1:.2f}%,98.5%{{opacity:1}}to{{opacity:0}}}}' for sec, k in times.items())
+save('demo.svg', 1280, HH, 'Two agents get the same coding task. Without 200 IQ it writes a rule from memory and charges 3 euros. With 200 IQ it searches, meets a doubt, checks the regulation and charges 5 euros, which is right.', t.b, t.p, body, css)
 
 # how it thinks: six moves, in this order
-t = T(); body = ground(1280, 420, PALE); moves = [('1', 'Know what is asked', ('Every ask in a list;', 'the last word counts.')), ('2', 'Look at the real thing', ('Seen it, or only', 'assumed it?')), ('3', 'Play it forward', ('First time, second run,', 'strangest row, undo.')), ('4', 'Fix the kind', ('Not only the example', 'it was shown.')), ('5', 'Prove yourself wrong', ('Check against something', 'you did not make.')), ('6', 'Read the request again', ('Is every ask done,', 'as last said?'))]
+t = T(); body = ground(1280, 420, PALE); moves = [('1', 'Know what is asked', ('Every ask in a list;', 'the last word counts.')), ('2', 'Look at the real thing', ('Use what fits. Memory', 'is an assumption too.')), ('3', 'Play it forward', ('First time, second run,', 'strangest row, undo.')), ('4', 'Fix the kind', ('Not only the example', 'it was shown.')), ('5', 'Prove yourself wrong', ('Check against something', 'you did not make.')), ('6', 'Read the request again', ('Is every ask done,', 'as last said?'))]
 for i, (n, name, lines) in enumerate(moves):
     x, y = 60 + (i % 3) * 400, 60 + (i // 3) * 176
     body += f'<circle cx="{x + 24}" cy="{y + 24}" r="24" fill="{G}"/>' + t(x + 24, y + 33, 26, n, INK, True, 'middle') + t(x + 64, y + 33, 26, name, INK, True) + ''.join(t(x + 64, y + 68 + 30 * k, 23, l, '#4A5B52') for k, l in enumerate(lines))

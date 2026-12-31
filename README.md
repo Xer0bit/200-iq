@@ -6,11 +6,13 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is under 1,000 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 1,100 words of plain text, for any agent that writes, plans, decides or codes.
 
-## One request, two agents
+## Same task, two ways of thinking
 
-<img src="assets/backups.svg" width="100%" alt="Asked to delete old backups and keep the last 7. Without 200 IQ all 12 good backups are deleted and 7 broken files stay, in 3 of 3 runs. With it, good backups stay in 3 of 3 runs.">
+<a href="https://xer0bit.github.io/200-iq/#demo"><img src="assets/demo.svg" width="100%" alt="A moving picture. Two agents get the same coding task: bring a checkout up to date with the EU rules for import charges. Without 200 IQ it writes the rule from memory and charges 3 euros. With 200 IQ it searches, sees that pages disagree, checks the regulation and charges 5 euros, which is right."></a>
+
+Two real recordings of the same small model, the first take of each. It does not always go this well: with the skill it got this task fully right in <span data-n="demo1">3 of 8</span> runs, without it in <span data-n="demo0">0 of 8</span>. A larger model managed it without the skill. [Read both recordings](tests/demo-recording.md), or [play them on the page](https://xer0bit.github.io/200-iq/#demo).
 
 ## Install
 
@@ -43,7 +45,7 @@ Then start a new session of your agent. Your own text in the file stays as it is
 
 <img src="assets/benchmark.svg" width="100%" alt="Graph of the jobs fully right without and with 200 IQ. The same numbers are in the table below.">
 
-A small, low-cost model did 41 jobs, several times each: bookings, invoices, contracts, week plans, a messy chat full of requests. The checks are code, not opinions. It got **<span data-n="with">131 of 135</span>** jobs right, up from <span data-n="without">111 of 135</span>.
+A small, low-cost model did <span data-n="jobs">44</span> jobs, several times each: bookings, invoices, contracts, data moves, a messy chat full of requests. A job counts only when every check passes, and the checks are code, not opinions. It got **<span data-n="with">95%</span>** right, up from <span data-n="without">77%</span>.
 
 The gain is where it hurts most: jobs where the obvious answer is wrong, such as a second file that undoes your change, or a script that runs twice.
 
@@ -53,19 +55,21 @@ The gain is where it hurts most: jobs where the obvious answer is wrong, such as
 | Jobs | Without | With 200 IQ |
 |---|---|---|
 | A hidden danger: the 9 jobs it got wrong without the skill | 4 of 27 | **26 of 27** |
-| Nothing hidden: the 28 jobs it got right anyway | 84 of 84 | 81 of 84 |
-| Long, messy work: four jobs, never used to write the skill | 23 of 24 | **24 of 24** |
+| Nothing hidden: the 28 jobs it got right anyway | 84 of 84 | 83 of 84 |
+| Long, messy work: 6 jobs with many asks and rules | 26 of 30 | **18 of 18** |
+| Rules that changed this year: the coding task of the demo | 0 of 8 | **3 of 8** |
 <!-- /bench -->
 
 </details>
 
-Measured on 31 December 2026 with the text you install today. Every check of every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json). Each run was sealed off from the others. The numbers we showed earlier that day came from runs that could find each other's files; these replace them.
+Measured on 31 December 2026 with the text you install today. Every check of every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json). Each run was sealed off from the others. These numbers replace all earlier ones: the first came from runs that could find each other's files, and one early claim about backups (3 of 3) was luck.
 
-- **It takes longer.** A short job took <span data-n="secs1">29</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.8</span> times as much, because the agent looks and tests.
+- **It takes longer.** A short job took <span data-n="secs1">30</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.9</span> times as much, because the agent looks and tests.
 - **Small models gain more.** An earlier text did nothing for a large model of the same maker on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs, and measure.
 - **Other agents are not proven yet.** opencode with a free model got 5 of 5 right with the earlier text, against 5 of 14 without, but 10 more runs with it ran out of time.
-- **Easy work gains nothing.** Where nothing was hidden, the agent was right without the skill, and slightly less often with it.
-- **It is a small exam.** Most of the jobs also helped to improve the skill. On the four that never did, the agent was good already; in the week plan it was often still checking when its 7 minutes were up, with a right plan on the table. Try it on your own work and [tell us what you find](https://github.com/Xer0bit/200-iq/issues).
+- **Easy work gains nothing.** Where nothing was hidden, the agent was right without the skill.
+- **Looking things up is its weakest side.** It searches now, but it does not always find the newest rule.
+- **It is a small exam.** Short jobs, few runs, and most of the jobs also helped to improve the skill. Try it on your own work and [tell us what you find](https://github.com/Xer0bit/200-iq/issues).
 
 In daily work, the maker's words: "Many people in our office use it. Their agents got much, much smarter."
 
@@ -87,7 +91,7 @@ It shows only where the skill is on. It reads the session's own commands and the
 
 | File | Job |
 |---|---|
-| `skills/200-iq/SKILL.md` | The way of working, under 1,000 words |
+| `skills/200-iq/SKILL.md` | The way of working, about 1,100 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |

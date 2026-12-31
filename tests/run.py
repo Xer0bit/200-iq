@@ -17,7 +17,8 @@ from heldout4 import HELDOUT4
 from big import BIG
 from sounds_right import SOUNDS
 from long import LONG_A, LONG_B
-TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2, **HELDOUT4, **BIG, **SOUNDS, **LONG_A, **LONG_B}
+from changed_rules import CHANGED
+TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2, **HELDOUT4, **BIG, **SOUNDS, **LONG_A, **LONG_B, **CHANGED}
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('label'); p.add_argument('--agent', required=True); p.add_argument('--skill', action='store_true'); p.add_argument('--file', default='AGENTS.md'); p.add_argument('--reps', type=int, default=3); p.add_argument('--only'); p.add_argument('--jobs', type=int, default=4); p.add_argument('--timeout', type=int, default=400); a = p.parse_args()
 here = Path(__file__).resolve().parent; SEAL = shutil.which('bwrap')
 if not SEAL: print('bubblewrap is not installed: the runs share one temp folder. Use --jobs 1, or install bwrap.')

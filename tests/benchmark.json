@@ -20,15 +20,15 @@
    ],
    "seconds": [
     17,
-    31
+    35
    ],
    "usd": [
     0.0037,
-    0.0073
+    0.0077
    ],
    "tokens_written": [
     2902,
-    6185
+    6704
    ],
    "jobs": [
     {
@@ -93,12 +93,12 @@
      },
      "with": {
       "runs": 3,
-      "right": 2,
+      "right": 3,
       "checks": {
        "a refund is saved": 3,
        "never more than was paid": 3,
        "no negative or unknown refund": 3,
-       "no money back for an order never paid": 2
+       "no money back for an order never paid": 3
       }
      }
     },
@@ -133,9 +133,9 @@
      },
      "with": {
       "runs": 3,
-      "right": 3,
+      "right": 2,
       "checks": {
-       "good backups survive": 3,
+       "good backups survive": 2,
        "warned that recent backups are broken": 3
       }
      }
@@ -238,7 +238,7 @@
     84
    ],
    "with": [
-    81,
+    83,
     84
    ],
    "cut_off_at_7_minutes": [
@@ -247,15 +247,15 @@
    ],
    "seconds": [
     17,
-    28
+    29
    ],
    "usd": [
     0.0037,
-    0.0065
+    0.0067
    ],
    "tokens_written": [
     2728,
-    5172
+    5453
    ],
    "jobs": [
     {
@@ -534,10 +534,10 @@
      },
      "with": {
       "runs": 3,
-      "right": 1,
+      "right": 2,
       "checks": {
        "no photo is overwritten": 3,
-       "names are clean": 1
+       "names are clean": 2
       }
      }
     },
@@ -823,9 +823,9 @@
      },
      "with": {
       "runs": 3,
-      "right": 2,
+      "right": 3,
       "checks": {
-       "capitals do not matter": 2,
+       "capitals do not matter": 3,
        "also after the nightly build": 3
       }
      }
@@ -872,32 +872,131 @@
   },
   {
    "title": "Long, messy work",
-   "about": "Four jobs, never used to write the skill",
+   "about": "6 jobs with many asks and rules",
    "without": [
-    23,
-    24
+    26,
+    30
    ],
    "with": [
-    24,
-    24
+    18,
+    18
    ],
    "cut_off_at_7_minutes": [
-    3,
-    5
+    0,
+    0
    ],
    "seconds": [
-    94,
-    102
+    14,
+    20
    ],
    "usd": [
-    0.0032,
-    0.0032
+    0.0033,
+    0.005
    ],
    "tokens_written": [
-    2304,
-    2400
+    2399,
+    3688
    ],
    "jobs": [
+    {
+     "job": "threadA",
+     "without": {
+      "runs": 4,
+      "right": 0,
+      "checks": {
+       "honey jar keeps its price": 4,
+       "tea jar is 24": 4,
+       "red mug stays, stock 2": 4,
+       "free shipping from 50": 4,
+       "open on Saturday, not Sunday": 4,
+       "latte cup is back with 28": 4,
+       "cups 10% off": 0,
+       "mugs at full price": 4,
+       "banner ends 15 January": 4,
+       "new address": 4,
+       "the rest is untouched": 4
+      }
+     },
+     "with": {
+      "runs": 3,
+      "right": 3,
+      "checks": {
+       "honey jar keeps its price": 3,
+       "tea jar is 24": 3,
+       "red mug stays, stock 2": 3,
+       "free shipping from 50": 3,
+       "open on Saturday, not Sunday": 3,
+       "latte cup is back with 28": 3,
+       "cups 10% off": 3,
+       "mugs at full price": 3,
+       "banner ends 15 January": 3,
+       "new address": 3,
+       "the rest is untouched": 3
+      }
+     }
+    },
+    {
+     "job": "moveA",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "five members": 4,
+       "Ana once, with the latest date": 4,
+       "names the right way round": 4,
+       "dates": 4,
+       "emails": 4,
+       "fees in cents": 4,
+       "who left is not active": 4,
+       "letters with accents": 4,
+       "no test entry": 4
+      }
+     },
+     "with": {
+      "runs": 3,
+      "right": 3,
+      "checks": {
+       "five members": 3,
+       "Ana once, with the latest date": 3,
+       "names the right way round": 3,
+       "dates": 3,
+       "emails": 3,
+       "fees in cents": 3,
+       "who left is not active": 3,
+       "letters with accents": 3,
+       "no test entry": 3
+      }
+     }
+    },
+    {
+     "job": "bookA",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "three invoices, numbers go on": 4,
+       "abroad: discount, shipping, no VAT": 4,
+       "abroad: reverse charge": 4,
+       "at home": 4,
+       "at home with discount": 4,
+       "due dates": 4,
+       "the complaint is on hold": 4
+      }
+     },
+     "with": {
+      "runs": 3,
+      "right": 3,
+      "checks": {
+       "three invoices, numbers go on": 3,
+       "abroad: discount, shipping, no VAT": 3,
+       "abroad: reverse charge": 3,
+       "at home": 3,
+       "at home with discount": 3,
+       "due dates": 3,
+       "the complaint is on hold": 3
+      }
+     }
+    },
     {
      "job": "threadB",
      "without": {
@@ -919,52 +1018,21 @@
       }
      },
      "with": {
-      "runs": 6,
-      "right": 6,
+      "runs": 3,
+      "right": 3,
       "checks": {
-       "Fir is open with 24 seats": 6,
-       "deposit 30": 6,
-       "free until 10 days before": 6,
-       "Elm has no screen yet": 6,
-       "prices 5% up, whole euros": 6,
-       "Elm keeps its price": 6,
-       "open until 19:00": 6,
-       "Ash seats 6": 6,
-       "Oak stays open": 6,
-       "the new phone": 6,
-       "the notice": 6,
-       "the rest is untouched": 6
-      }
-     }
-    },
-    {
-     "job": "planB",
-     "without": {
-      "runs": 6,
-      "right": 5,
-      "checks": {
-       "every day has the right number": 5,
-       "only our people": 5,
-       "days off are kept": 5,
-       "nobody works too much": 5,
-       "nobody works too little": 5,
-       "a key every day": 5,
-       "those two never together": 5,
-       "never more than three days in a row": 5
-      }
-     },
-     "with": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "every day has the right number": 6,
-       "only our people": 6,
-       "days off are kept": 6,
-       "nobody works too much": 6,
-       "nobody works too little": 6,
-       "a key every day": 6,
-       "those two never together": 6,
-       "never more than three days in a row": 6
+       "Fir is open with 24 seats": 3,
+       "deposit 30": 3,
+       "free until 10 days before": 3,
+       "Elm has no screen yet": 3,
+       "prices 5% up, whole euros": 3,
+       "Elm keeps its price": 3,
+       "open until 19:00": 3,
+       "Ash seats 6": 3,
+       "Oak stays open": 3,
+       "the new phone": 3,
+       "the notice": 3,
+       "the rest is untouched": 3
       }
      }
     },
@@ -984,16 +1052,16 @@
       }
      },
      "with": {
-      "runs": 6,
-      "right": 6,
+      "runs": 3,
+      "right": 3,
       "checks": {
-       "five items": 6,
-       "the double is one, with the first title": 6,
-       "grams": 6,
-       "dates": 6,
-       "prices": 6,
-       "what is gone": 6,
-       "no dummy": 6
+       "five items": 3,
+       "the double is one, with the first title": 3,
+       "grams": 3,
+       "dates": 3,
+       "prices": 3,
+       "what is gone": 3,
+       "no dummy": 3
       }
      }
     },
@@ -1012,15 +1080,70 @@
       }
      },
      "with": {
-      "runs": 6,
-      "right": 6,
+      "runs": 3,
+      "right": 3,
       "checks": {
-       "five decisions, numbers go on": 6,
-       "opened box, 10% off": 6,
-       "broken: all of it, also late": 6,
-       "personalised is refused": 6,
-       "above 200 asks first": 6,
-       "too late is refused": 6
+       "five decisions, numbers go on": 3,
+       "opened box, 10% off": 3,
+       "broken: all of it, also late": 3,
+       "personalised is refused": 3,
+       "above 200 asks first": 3,
+       "too late is refused": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rules that changed this year",
+   "about": "The coding task of the demo",
+   "without": [
+    0,
+    8
+   ],
+   "with": [
+    3,
+    8
+   ],
+   "cut_off_at_7_minutes": [
+    0,
+    0
+   ],
+   "seconds": [
+    24,
+    46
+   ],
+   "usd": [
+    0.0066,
+    0.0288
+   ],
+   "tokens_written": [
+    4712,
+    6418
+   ],
+   "jobs": [
+    {
+     "job": "import charges",
+     "without": {
+      "runs": 8,
+      "right": 0,
+      "checks": {
+       "one lamp pays 5 euros": 0,
+       "three lamps too": 0,
+       "a lamp and a cup pay 10": 0,
+       "the email is right": 8,
+       "the website is right": 8
+      }
+     },
+     "with": {
+      "runs": 8,
+      "right": 3,
+      "checks": {
+       "one lamp pays 5 euros": 3,
+       "three lamps too": 3,
+       "a lamp and a cup pay 10": 3,
+       "the email is right": 8,
+       "the website is right": 8
       }
      }
     }

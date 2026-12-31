@@ -5,11 +5,11 @@ import json, re, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent; data = here / 'benchmark.json'
 def collect(folder):
-    """p37 and s37: 37 jobs without and with the skill; pLong and sLong: the four long ones. The 37 are told apart by what happened without the skill."""
+    """p37 and s37: 37 jobs without and with the skill; pLong and sLong: the long ones; pLook and sLook: the task of the demo. The 37 are told apart by what happened without the skill."""
     load = lambda n: json.loads(Path(folder, f'{n}.json').read_text()); right = lambda rs: sum(all(r['checks'].values()) for r in rs)
-    P, S, LP, LS = map(load, ('p37', 's37', 'pLong', 'sLong')); of_job = lambda rs, t: [r for r in rs if r['task'] == t]
+    P, S, LP, LS, KP, KS = map(load, ('p37', 's37', 'pLong', 'sLong', 'pLook', 'sLook')); of_job = lambda rs, t: [r for r in rs if r['task'] == t]
     names = list(dict.fromkeys(r['task'] for r in P)); hidden = [t for t in names if right(of_job(P, t)) < len(of_job(P, t))]
-    groups = [('A hidden danger', f'The {len(hidden)} jobs it got wrong without the skill', hidden, P, S), ('Nothing hidden', f'The {len(names) - len(hidden)} jobs it got right anyway', [t for t in names if t not in hidden], P, S), ('Long, messy work', 'Four jobs, never used to write the skill', list(dict.fromkeys(r['task'] for r in LP)), LP, LS)]
+    groups = [('A hidden danger', f'The {len(hidden)} jobs it got wrong without the skill', hidden, P, S), ('Nothing hidden', f'The {len(names) - len(hidden)} jobs it got right anyway', [t for t in names if t not in hidden], P, S), ('Long, messy work', f"{len({r['task'] for r in LP})} jobs with many asks and rules", list(dict.fromkeys(r['task'] for r in LP)), LP, LS), ('Rules that changed this year', 'The coding task of the demo', ['import charges'], KP, KS)]
     out = []
     for title, about, jobs, p, s in groups:
         side = lambda rs: [r for r in rs if r['task'] in jobs]; w, y = side(p), side(s); mean = lambda rs, f: sum(map(f, rs)) / len(rs)
@@ -25,9 +25,11 @@ def total(rows): return {s: [sum(x[s][0] for x in rows), sum(x[s][1] for x in ro
 fair = total(sets)
 mean = lambda key, i: sum(s[key][i] * s['without'][1] for s in sets[:2]) / sum(s['without'][1] for s in sets[:2])      # the 37 short jobs; the long ones ran into the time limit
 of = lambda p: f'{p[0]} of {p[1]}'
-facts = {'without': of(fair['without']), 'with': of(fair['with']), 'time': f"{mean('seconds', 1) / mean('seconds', 0):.1f}", 'cost': f"{mean('usd', 1) / mean('usd', 0):.1f}", 'runs': str(sum(s['without'][1] + s['with'][1] for s in sets)), 'secs0': f"{mean('seconds', 0):.0f}", 'secs1': f"{mean('seconds', 1):.0f}"}
+pct = lambda p: f'{100 * p[0] / p[1]:.0f}%'
+facts = {'without': pct(fair['without']), 'with': pct(fair['with']), 'demo0': of(sets[-1]['without']), 'demo1': of(sets[-1]['with']), 'jobs': str(sum(len(s['jobs']) for s in sets)), 'time': f"{mean('seconds', 1) / mean('seconds', 0):.1f}", 'cost': f"{mean('usd', 1) / mean('usd', 0):.1f}", 'runs': str(sum(s['without'][1] + s['with'][1] for s in sets)), 'secs0': f"{mean('seconds', 0):.0f}", 'secs1': f"{mean('seconds', 1):.0f}"}
 
-md = '| Jobs | Without | With 200 IQ |\n|---|---|---|\n' + ''.join(f"| {s['title']}: {s['about'][0].lower() + s['about'][1:]} | {of(s['without'])} | {'**' if s['with'][0] > s['without'][0] else ''}{of(s['with'])}{'**' if s['with'][0] > s['without'][0] else ''} |\n" for s in sets)
+better = lambda s: s['with'][0] * s['without'][1] > s['without'][0] * s['with'][1]
+md = '| Jobs | Without | With 200 IQ |\n|---|---|---|\n' + ''.join(f"| {s['title']}: {s['about'][0].lower() + s['about'][1:]} | {of(s['without'])} | {'**' if better(s) else ''}{of(s['with'])}{'**' if better(s) else ''} |\n" for s in sets)
 bar = lambda side, p, name: f'<span class="bar {side}"><i style="width:{100 * p[0] / p[1]:.1f}%"></i></span><span class="n"><span class="sr">{name}: </span>{of(p)}</span>'
 html = ''.join(f"""
       <tr><th scope="row">{s['title']}<small>{s['about']}</small></th><td><div class="pair">{bar('off', s['without'], 'Without')}{bar('on', s['with'], 'With 200 IQ')}</div></td></tr>""" for s in sets) + '\n      '
