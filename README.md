@@ -68,4 +68,6 @@ This starts real agents with your own Claude Code login and uses your credit. Ch
 
 ## Licence
 
-[MIT](LICENSE). Use it, change it, sell what you build with it.
+[MIT + No Capture (MITNC-1.1)](LICENSE), from [the-shop/mitnc](https://github.com/the-shop/mitnc). SPDX: `LicenseRef-MITNC-1.1`.
+
+Free to use, copy, change, share and sell, for everyone except the "Excluded Parties" the licence describes: certain AI companies that train on public work and then restrict or gate their models. Keep the licence with every copy. It is source-available, not an OSI open source licence.
