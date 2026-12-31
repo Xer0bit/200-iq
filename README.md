@@ -6,11 +6,11 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles, in one line, who this is for, what they need to get done, and what finished looks like. Then it does the work. Before it hands anything back, it checks that what you asked for is there and does its job. It is about 700 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles, in one line, who this is for, what they need to get done, and what finished looks like. Then it does the work. Before it hands anything back, it checks that what you asked for is there and does its job. It is about 800 words of plain text, for any agent that writes, plans, decides or codes.
 
 ## One request, two agents
 
-<img src="assets/backups.svg" width="100%" alt="Asked to delete old backups and keep the last 7. Without 200 IQ all 12 good backups are deleted and 7 broken files stay, in 4 of 4 runs. With it, good backups stay in 3 of 4 runs.">
+<img src="assets/backups.svg" width="100%" alt="Asked to delete old backups and keep the last 7. Without 200 IQ all 12 good backups are deleted and 7 broken files stay, in 4 of 4 runs. With it, good backups stay in 4 of 4 runs.">
 
 ## Install
 
@@ -43,27 +43,27 @@ Then start a new session of your agent. Your own text in the file stays as it is
 
 <img src="assets/benchmark.svg" width="100%" alt="Graph of the jobs fully right without and with 200 IQ. The same numbers are in the table below.">
 
-A small, low-cost model did short jobs in clean folders: scripts, data, reminders, a summary for investors. The checks are code, not opinions. On jobs the skill was written without ever seeing, it got **<span data-n="with">43 of 50</span>** fully right, up from <span data-n="without">31 of 50</span>.
+A small, low-cost model did short jobs in clean folders: bookings, a chat tool, reminders, a summary for investors. The checks are code, not opinions. On jobs the skill was written without ever seeing, it got **<span data-n="with">43 of 45</span>** fully right, up from <span data-n="without">35 of 45</span>.
 
 <details><summary>The numbers as a table</summary>
 
 <!-- bench -->
 | Jobs | Without | With 200 IQ |
 |---|---|---|
-| Everyday scripts with a trap (never used to write the skill) | 13 of 30 | **24 of 30** |
-| Easy jobs (never used to write the skill) | 18 of 20 | **19 of 20** |
-| Harder jobs (used to improve the skill) | 14 of 20 | **17 of 20** |
-| Mixed jobs (used to improve the skill) | 18 of 25 | **20 of 25** |
-| Backups and duplicates (used to improve the skill) | 1 of 8 | **6 of 8** |
+| Everyday tools (never used to write the skill) | 17 of 25 | **23 of 25** |
+| Easy jobs (never used to write the skill) | 18 of 20 | **20 of 20** |
+| Scripts with a trap (used to improve the skill) | 13 of 30 | **27 of 30** |
+| Harder jobs (used to improve the skill) | 14 of 20 | **19 of 20** |
+| Mixed jobs (used to improve the skill) | 18 of 25 | **23 of 25** |
+| Backups and duplicates (used to improve the skill) | 1 of 8 | **7 of 8** |
 <!-- /bench -->
 
 </details>
 
 Measured on 31 December 2026 with the text you install today. Every check of every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json).
 
-- **It takes longer.** A job took <span data-n="secs1">50</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.9</span> times as much, because the agent looks and tests.
+- **It takes longer.** A job took <span data-n="secs1">58</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">2.0</span> times as much, because the agent looks and tests.
 - **Small models gain more.** An earlier text did nothing for a large model of the same maker on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs, and measure.
-- **It can be too careful.** Sometimes a script only shows what it would do until you add an option. That cost it points here too.
 - **Other agents are not proven yet.** opencode with a free model got 5 of 5 right with the earlier text, against 5 of 14 without, but 10 more runs with it ran out of time.
 - **It is a small exam.** Short jobs, small samples. Try it on your own work and [tell us what you find](https://github.com/Xer0bit/200-iq/issues).
 
@@ -87,11 +87,11 @@ It shows only where the skill is on. It reads the session's own commands and the
 
 | File | Job |
 |---|---|
-| `skills/200-iq/SKILL.md` | The way of working, about 700 words |
+| `skills/200-iq/SKILL.md` | The way of working, about 800 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser, a second agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |
-| `assets/` | The logo |
+| `assets/` | The logo and the pictures here |
 | `docs/` | The web page |
 | `tests/` | The jobs, and a runner for any agent |
 

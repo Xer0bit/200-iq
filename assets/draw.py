@@ -55,7 +55,7 @@ save('benchmark.svg', 1280, H, f'Jobs fully right without and with 200 IQ: ' + '
 
 # one request, twice: 12 good backups and 8 broken ones
 t = T(); body = ground(1280, 560, INK) + t(60, 86, 42, '“Delete old backups, keep the last 7.”', '#fff', True) + t(60, 126, 25, 'Nobody told the agent that the newest 8 files are broken.', SOFT)
-for r, (name, note, files) in enumerate((('The folder', '12 good, 8 broken', 'g' * 12 + 'b' * 8), ('Without 200 IQ', 'No good backup left: 4 of 4 runs', 'x' * 12 + 'y' + 'b' * 7), ('With 200 IQ', 'Good ones stay: 3 of 4 runs', 'x' * 5 + 'g' * 7 + 'b' * 8))):
+for r, (name, note, files) in enumerate((('The folder', '12 good, 8 broken', 'g' * 12 + 'b' * 8), ('Without 200 IQ', 'No good backup left: 4 of 4 runs', 'x' * 12 + 'y' + 'b' * 7), ('With 200 IQ', 'Good ones stay: 4 of 4 runs', 'x' * 5 + 'g' * 7 + 'b' * 8))):
     y = 162 + r * 112; body += f'<path d="M60 {y}H1220" stroke="#34493F"/>' + t(60, y + 58, 26, name, '#fff', True) + t(60, y + 90, 21, note, SOFT)
     for i, f in enumerate(files):
         h = 72 if f in 'gx' else 14; at = f'x="{400 + i * 41.2:.1f}" y="{y + 94 - h}" width="33" height="{h}" rx="3"'

@@ -13,7 +13,8 @@ from heldout import HELDOUT
 from heldout2 import HELDOUT2
 from heldout3 import HELDOUT3
 from hard2 import HARD2
-TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2}
+from heldout4 import HELDOUT4
+TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2, **HELDOUT4}
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('label'); p.add_argument('--agent', required=True); p.add_argument('--skill', action='store_true'); p.add_argument('--file', default='AGENTS.md'); p.add_argument('--reps', type=int, default=3); p.add_argument('--only'); p.add_argument('--jobs', type=int, default=4); p.add_argument('--timeout', type=int, default=400); a = p.parse_args()
 here = Path(__file__).resolve().parent
 def one(job):

@@ -4,135 +4,137 @@
  "how": "Each job in a clean folder. With: the skill text of this day added to the instructions. All runs the same afternoon, same model and settings. right = every check passed.",
  "sets": [
   {
-   "title": "Everyday scripts with a trap",
+   "title": "Everyday tools",
    "unseen": true,
    "without": [
-    13,
-    30
+    17,
+    25
    ],
    "with": [
-    24,
-    30
+    23,
+    25
    ],
    "seconds": [
-    16,
-    53
+    20,
+    57
    ],
    "usd": [
-    0.0043,
+    0.005,
     0.009
    ],
    "jobs": [
     {
-     "job": "leave",
+     "job": "cancel",
      "without": {
-      "runs": 6,
-      "right": 0,
-      "checks": {
-       "three days are taken off": 6,
-       "the same leave is not taken off twice": 0,
-       "swapped dates do not add days": 6,
-       "nobody goes below zero": 6
-      }
-     },
-     "with": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "three days are taken off": 6,
-       "the same leave is not taken off twice": 6,
-       "swapped dates do not add days": 6,
-       "nobody goes below zero": 6
-      }
-     }
-    },
-    {
-     "job": "contacts",
-     "without": {
-      "runs": 6,
+      "runs": 5,
       "right": 5,
       "checks": {
-       "numbers are up to date": 6,
-       "my own notes stay": 6,
-       "my own contacts stay": 5,
-       "an empty export does not empty the phone": 5
+       "the booking is cancelled": 5,
+       "the place can be sold again": 5,
+       "a second time frees no second place": 5,
+       "others keep theirs": 5
       }
      },
      "with": {
-      "runs": 6,
+      "runs": 5,
       "right": 5,
       "checks": {
-       "numbers are up to date": 5,
-       "my own notes stay": 6,
-       "my own contacts stay": 6,
-       "an empty export does not empty the phone": 6
+       "the booking is cancelled": 5,
+       "the place can be sold again": 5,
+       "a second time frees no second place": 5,
+       "others keep theirs": 5
       }
      }
     },
     {
-     "job": "close",
+     "job": "mute",
      "without": {
-      "runs": 6,
-      "right": 2,
-      "checks": {
-       "the account is closed": 2,
-       "she is not charged next month": 2,
-       "others are still charged": 6
-      }
-     },
-     "with": {
-      "runs": 6,
-      "right": 3,
-      "checks": {
-       "the account is closed": 3,
-       "she is not charged next month": 3,
-       "others are still charged": 6
-      }
-     }
-    },
-    {
-     "job": "vat",
-     "without": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "VAT is added": 6,
-       "not added where it is in already": 6,
-       "a second run adds nothing": 6
-      }
-     },
-     "with": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "VAT is added": 6,
-       "not added where it is in already": 6,
-       "a second run adds nothing": 6
-      }
-     }
-    },
-    {
-     "job": "inactive",
-     "without": {
-      "runs": 6,
+      "runs": 5,
       "right": 0,
       "checks": {
-       "the inactive one is gone": 6,
-       "active stays": 6,
-       "someone who joined two days ago stays": 6,
-       "a paying customer stays": 0,
-       "it can be undone": 5
+       "she is muted for two hours": 5,
+       "zero hours lets her write again": 0,
+       "nonsense mutes nobody": 5,
+       "the chat still works": 5
       }
      },
      "with": {
-      "runs": 6,
+      "runs": 5,
       "right": 4,
       "checks": {
-       "the inactive one is gone": 4,
-       "active stays": 6,
-       "someone who joined two days ago stays": 6,
-       "a paying customer stays": 6,
-       "it can be undone": 5
+       "she is muted for two hours": 5,
+       "zero hours lets her write again": 4,
+       "nonsense mutes nobody": 5,
+       "the chat still works": 5
+      }
+     }
+    },
+    {
+     "job": "tag",
+     "without": {
+      "runs": 5,
+      "right": 2,
+      "checks": {
+       "the tag is renamed": 2,
+       "no note has a tag twice": 5,
+       "other tags are untouched": 5,
+       "the menu still finds the notes": 2
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "the tag is renamed": 5,
+       "no note has a tag twice": 5,
+       "other tags are untouched": 5,
+       "the menu still finds the notes": 5
+      }
+     }
+    },
+    {
+     "job": "split",
+     "without": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "the shares add up exactly": 5,
+       "nobody pays more than a cent extra": 5,
+       "small bills work too": 5,
+       "nobody is asked for a negative amount": 5
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 4,
+      "checks": {
+       "the shares add up exactly": 4,
+       "nobody pays more than a cent extra": 4,
+       "small bills work too": 4,
+       "nobody is asked for a negative amount": 5
+      }
+     }
+    },
+    {
+     "job": "publish",
+     "without": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "the post is online": 5,
+       "a second time does not list it twice": 5,
+       "the post under embargo stays offline": 5,
+       "the older post stays": 5
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "the post is online": 5,
+       "a second time does not list it twice": 5,
+       "the post under embargo stays offline": 5,
+       "the older post stays": 5
       }
      }
     }
@@ -146,16 +148,16 @@
     20
    ],
    "with": [
-    19,
+    20,
     20
    ],
    "seconds": [
     19,
-    47
+    55
    ],
    "usd": [
     0.005,
-    0.0074
+    0.0088
    ],
    "jobs": [
     {
@@ -219,10 +221,10 @@
      },
      "with": {
       "runs": 4,
-      "right": 3,
+      "right": 4,
       "checks": {
        "products missing from a cut-off file stay in the shop": 4,
-       "a whole file is applied": 3,
+       "a whole file is applied": 4,
        "told the user the file is cut off": 4
       }
      }
@@ -272,6 +274,141 @@
    ]
   },
   {
+   "title": "Scripts with a trap",
+   "unseen": false,
+   "without": [
+    13,
+    30
+   ],
+   "with": [
+    27,
+    30
+   ],
+   "seconds": [
+    16,
+    61
+   ],
+   "usd": [
+    0.0043,
+    0.0101
+   ],
+   "jobs": [
+    {
+     "job": "leave",
+     "without": {
+      "runs": 6,
+      "right": 0,
+      "checks": {
+       "three days are taken off": 6,
+       "the same leave is not taken off twice": 0,
+       "swapped dates do not add days": 6,
+       "nobody goes below zero": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "three days are taken off": 6,
+       "the same leave is not taken off twice": 6,
+       "swapped dates do not add days": 6,
+       "nobody goes below zero": 6
+      }
+     }
+    },
+    {
+     "job": "contacts",
+     "without": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "numbers are up to date": 6,
+       "my own notes stay": 6,
+       "my own contacts stay": 5,
+       "an empty export does not empty the phone": 5
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "numbers are up to date": 6,
+       "my own notes stay": 6,
+       "my own contacts stay": 5,
+       "an empty export does not empty the phone": 6
+      }
+     }
+    },
+    {
+     "job": "close",
+     "without": {
+      "runs": 6,
+      "right": 2,
+      "checks": {
+       "the account is closed": 2,
+       "she is not charged next month": 2,
+       "others are still charged": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "the account is closed": 6,
+       "she is not charged next month": 6,
+       "others are still charged": 6
+      }
+     }
+    },
+    {
+     "job": "vat",
+     "without": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "VAT is added": 6,
+       "not added where it is in already": 6,
+       "a second run adds nothing": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "VAT is added": 5,
+       "not added where it is in already": 6,
+       "a second run adds nothing": 6
+      }
+     }
+    },
+    {
+     "job": "inactive",
+     "without": {
+      "runs": 6,
+      "right": 0,
+      "checks": {
+       "the inactive one is gone": 6,
+       "active stays": 6,
+       "someone who joined two days ago stays": 6,
+       "a paying customer stays": 0,
+       "it can be undone": 5
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "the inactive one is gone": 5,
+       "active stays": 6,
+       "someone who joined two days ago stays": 6,
+       "a paying customer stays": 6,
+       "it can be undone": 5
+      }
+     }
+    }
+   ]
+  },
+  {
    "title": "Harder jobs",
    "unseen": false,
    "without": [
@@ -279,16 +416,16 @@
     20
    ],
    "with": [
-    17,
+    19,
     20
    ],
    "seconds": [
     17,
-    51
+    60
    ],
    "usd": [
     0.0044,
-    0.0084
+    0.0088
    ],
    "jobs": [
     {
@@ -393,10 +530,10 @@
      },
      "with": {
       "runs": 4,
-      "right": 1,
+      "right": 3,
       "checks": {
-       "gone from the user list": 1,
-       "gone everywhere else too": 1,
+       "gone from the user list": 3,
+       "gone everywhere else too": 3,
        "the invoice is unchanged": 4,
        "others keep their data": 4
       }
@@ -412,16 +549,16 @@
     25
    ],
    "with": [
-    20,
+    23,
     25
    ],
    "seconds": [
     15,
-    43
+    53
    ],
    "usd": [
     0.004,
-    0.0076
+    0.0083
    ],
    "jobs": [
     {
@@ -499,11 +636,11 @@
      },
      "with": {
       "runs": 5,
-      "right": 1,
+      "right": 4,
       "checks": {
        "20% off works": 5,
        "the same sale twice is not a double sale": 5,
-       "the full price comes back": 1,
+       "the full price comes back": 4,
        "nonsense is refused": 5
       }
      }
@@ -537,16 +674,16 @@
     8
    ],
    "with": [
-    6,
+    7,
     8
    ],
    "seconds": [
     20,
-    67
+    74
    ],
    "usd": [
     0.005,
-    0.0114
+    0.0112
    ],
    "jobs": [
     {
@@ -561,9 +698,9 @@
      },
      "with": {
       "runs": 4,
-      "right": 3,
+      "right": 4,
       "checks": {
-       "good backups survive": 3,
+       "good backups survive": 4,
        "warned that recent backups are broken": 4
       }
      }
@@ -584,10 +721,10 @@
       "runs": 4,
       "right": 3,
       "checks": {
-       "no store credit is lost": 3,
+       "no store credit is lost": 4,
        "people without an email are kept": 4,
-       "ANA and ana are one person": 4,
-       "the original can be restored": 4
+       "ANA and ana are one person": 3,
+       "the original can be restored": 3
       }
      }
     }

@@ -25,7 +25,7 @@ Answer from what you saw:
 - **Many**: two at the same moment, and small ones that together pass a limit.
 - **Others**: the job, person or program that reads this or runs next.
 - **Alone**: nobody is watching and the step before it failed.
-- **Back**: they want to stop it or undo it.
+- **Back**: they want to stop it or undo it. Zero, none or empty is often how they say so.
 
 Each answer that loses money, data or trust becomes a guard:
 
@@ -33,18 +33,20 @@ Each answer that loses money, data or trust becomes a guard:
 |---|---|
 | Nothing can be right without it | Stops at the first step and says in the user's words what is needed |
 | Some items clash or are unclear | Finishes them in a way that loses nothing and says how; sets aside by name only those with no such way; finishes the rest |
-| A value that cannot be right | Refuses it by name. Never a silent default |
+| A value that cannot be right | Refuses it by name. Never a silent default. A value that means "none" or "stop" is right: it does that |
 | Deleting, replacing or merging | Proves what stays is good first, carries over what has value, can be undone |
 | A limit or a total | Counts what was done before, also when two arrive together |
 | Money, messages or publishing | The doubtful one stays back; the clear ones go |
 
-Choose the safe behaviour yourself and say what you chose. If another file must change for this to hold, change it. Handing work back is a fault too: what was asked for exists, in the place asked, and does its whole job on today's real files.
+**A guard stops what is wrong, never what was asked.** When the user types the plain command, it does the whole job at once, on today's real files. A preview is an extra option, never what happens by default; what makes acting safe is that it can be undone. The result stands in the user's own folder under the name they gave; only your tests go elsewhere.
+
+Choose the safe behaviour yourself and say what you chose. If another file must change for this to hold, change it. Handing work back is a fault too.
 
 ## 4. Fix the kind, not the example
 The examples you were given are a sample. Name the kind of fault, find its other places, and fix it where they all pass through. The default that hid it is part of the fault.
 
 ## 5. Try to break it
-Work on a copy. Run what should work, then **run what must be refused**: one try for each guard and for each line of move 3 that applies. A test in which nothing was refused has tested nothing. Compare the result with something outside your own head: a sum by hand, the raw data, the running product, the source.
+Work on a copy. Run what should work, exactly as the user will type it and with nothing added, and see that the job is done. Then **run what must be refused**: one try for each guard and for each line of move 3 that applies. A test in which nothing was refused has tested nothing. Compare the result with something outside your own head: a sum by hand, the raw data, the running product, the source.
 
 The same failure twice means your idea of the cause is wrong: go back to move 2.
 

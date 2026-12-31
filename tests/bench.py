@@ -5,7 +5,7 @@ import json, re, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent; data = here / 'benchmark.json'
 # name of the run files (p3.json without the skill, s3.json with it), title, whether the skill was written without ever seeing these jobs
-SETS = [('3', 'Everyday scripts with a trap', True), ('1', 'Easy jobs', True), ('4', 'Harder jobs', False), ('2', 'Mixed jobs', False), ('5', 'Backups and duplicates', False)]
+SETS = [('6', 'Everyday tools', True), ('1', 'Easy jobs', True), ('3', 'Scripts with a trap', False), ('4', 'Harder jobs', False), ('2', 'Mixed jobs', False), ('5', 'Backups and duplicates', False)]
 def collect(folder):
     out = []
     for key, title, unseen in SETS:
