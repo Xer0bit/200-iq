@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="180" alt="200 IQ">
+
 # 200 IQ
 
 A way of working for **any coding agent**: Codex, Cursor, Copilot, opencode, Gemini CLI, Windsurf, Aider, Zed, your own. Plain text, no service, no key, no account.
@@ -28,6 +30,18 @@ This adds the skill to `AGENTS.md`, the file most coding agents read by themselv
 
     curl -fsSL https://raw.githubusercontent.com/Xer0bit/200-iq/main/install.sh | sh -s -- --remove
 
+## See it work
+
+In Claude Code, an extra row above the prompt shows what happened in the session: faults a check caught that were then fixed, checks run, and files changed but not checked yet.
+
+    200 IQ  3 faults caught and fixed  14 checks run  Checked after the last change
+
+Install it, or run the same line again to update it, then start a new session:
+
+    mkdir -p ~/.claude/skills/200-iq-band && curl -fsSL https://github.com/Xer0bit/200-iq/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills/200-iq-band --strip-components=2 200-iq-main/band
+
+It shows only where the skill is on. It reads the session's own commands and their output, and sends nothing anywhere. To remove it, delete `~/.claude/skills/200-iq-band`. It shows what happened with the skill on, not what would have happened without it.
+
 ## Does it work?
 
 Small coding jobs in clean folders. A job counts only when every check passes, and the checks are code, not opinions. The skill was never tuned on these jobs.
@@ -54,6 +68,8 @@ The name is a name: no skill raises a model's intelligence. It changes what the 
 | `skills/200-iq/SKILL.md` | The way of working, about 700 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser, a second agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
+| `band/` | The row above the prompt, optional |
+| `assets/` | The logo |
 | `tests/` | The jobs, and a runner for any agent |
 
 ## Test it on your agent

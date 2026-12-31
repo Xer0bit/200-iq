@@ -1,0 +1,1 @@
+{ "name": "200-iq-band", "version": "0.1.0", "description": "A row above the prompt: the faults 200 IQ caught and fixed, the checks it ran, and what is not checked yet.", "types": "./types/index.d.ts" }
