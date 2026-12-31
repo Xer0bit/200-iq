@@ -4,7 +4,7 @@ python3 run.py LABEL --agent 'COMMAND {prompt}' [--skill] [--reps 3] [--only a,b
 
 {prompt} is replaced by the job. The agent runs inside the folder and must be allowed to write files there.
 With --skill, install.sh first puts the skill in the folder's AGENTS.md (--file for an agent that reads another file)."""
-import argparse, json, shlex, subprocess, tempfile, time
+import argparse, json, shlex, shutil, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tasks import TASKS as EASY
@@ -14,14 +14,20 @@ from heldout2 import HELDOUT2
 from heldout3 import HELDOUT3
 from hard2 import HARD2
 from heldout4 import HELDOUT4
-TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2, **HELDOUT4}
+from big import BIG
+from sounds_right import SOUNDS
+from long import LONG_A, LONG_B
+TASKS = {**EASY, **HARD, **HELDOUT, **HELDOUT2, **HELDOUT3, **HARD2, **HELDOUT4, **BIG, **SOUNDS, **LONG_A, **LONG_B}
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('label'); p.add_argument('--agent', required=True); p.add_argument('--skill', action='store_true'); p.add_argument('--file', default='AGENTS.md'); p.add_argument('--reps', type=int, default=3); p.add_argument('--only'); p.add_argument('--jobs', type=int, default=4); p.add_argument('--timeout', type=int, default=400); a = p.parse_args()
-here = Path(__file__).resolve().parent
+here = Path(__file__).resolve().parent; SEAL = shutil.which('bwrap')
+if not SEAL: print('bubblewrap is not installed: the runs share one temp folder. Use --jobs 1, or install bwrap.')
 def one(job):
-    name, rep = job; setup, grade, prompt = TASKS[name]; d = tempfile.mkdtemp(prefix=f'iq-{name}-'); setup(d); t = time.time(); err = ''
+    name, rep = job; setup, grade, prompt = TASKS[name]; box = tempfile.mkdtemp(prefix=f'iq-{name}-'); d = str(Path(box, 'project')); Path(d).mkdir(); setup(d); t = time.time(); err = ''
+    # With bubblewrap every run gets a temp folder of its own; without it, runs can find each other's files and the numbers are worth less.
+    seal = ['bwrap', '--dev-bind', '/', '/', '--bind', box, '/tmp', '--chdir', '/tmp/project'] if SEAL else []
     if a.skill: subprocess.run(['sh', str(here.parent / 'install.sh'), a.file], cwd=d, check=True, capture_output=True)
     try:
-        r = subprocess.run([x.replace('{prompt}', prompt) for x in shlex.split(a.agent)], cwd=d, capture_output=True, text=True, timeout=a.timeout, stdin=subprocess.DEVNULL); ans = r.stdout
+        r = subprocess.run(seal + [x.replace('{prompt}', prompt) for x in shlex.split(a.agent)], cwd=d, capture_output=True, text=True, timeout=a.timeout, stdin=subprocess.DEVNULL); ans = r.stdout
         if r.returncode: err = (r.stderr or r.stdout)[-200:]
     except Exception as e: ans, err = '', str(e)[:200]
     if a.skill: Path(d, a.file).unlink(missing_ok=True)   # the checks look at the agent's work only

@@ -117,8 +117,8 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
       <div>
         <p>You know how this goes. You load your agent up with skills, rules and context. It reads everything, sounds confident and gets busy. Then you open the result, and the one thing you asked for isn’t in it.</p>
         <p>It wasn’t being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread. It was still working, but it no longer knew what it was working on, or why.</p>
-        <p><b>200 IQ starts the way a good colleague does.</b> First the agent settles, in one line, who this is for, what they need to get done, and what finished looks like. Then it does the work. Before it hands anything back, it checks that what you asked for is there and does its job.</p>
-        <p>The skill is about 800 words. It leaves room for your actual request.</p>
+        <p><b>200 IQ starts the way a good colleague does.</b> First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical counts as a guess until it has checked it. Before it hands anything back, it reads your request again.</p>
+        <p>The skill is under 1,000 words. It leaves room for your actual request.</p>
       </div>
     </div>
     <h2>What a bigger brain does with a simple request.</h2>
@@ -128,11 +128,11 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
       <ul class="files" id="f0" role="img" aria-label="20 files: 12 good, then 8 broken"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
     </div>
     <div class="shelf">
-      <div><h3>Without 200 IQ</h3><p>It does what the words say. All 12 good backups are gone. This happened in 4 of 4 runs.</p></div>
+      <div><h3>Without 200 IQ</h3><p>It does what the words say. All 12 good backups are gone. This happened in 3 of 3 runs.</p></div>
       <ul class="files" id="f1" role="img" aria-label="13 files deleted, all 12 good ones among them; 7 broken files left"><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="bad gone"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
     </div>
     <div class="shelf">
-      <div><h3>With 200 IQ</h3><p>It thinks about why you keep backups. The good ones survived in 4 of 4 runs, and it reported the broken ones every time.</p></div>
+      <div><h3>With 200 IQ</h3><p>It thinks about why you keep backups. The good ones survived in 3 of 3 runs, and it reported the broken ones every time.</p></div>
       <ul class="files" id="f2" role="img" aria-label="The 5 oldest good files deleted; 7 good ones kept; the 8 broken ones set apart"><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
     </div>
     <ul class="key" aria-label="Key"><li><i></i>Good backup</li><li><i class="b"></i>Broken file</li><li><i class="g"></i>Deleted</li></ul>
@@ -141,22 +141,19 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
 
 <section id="benchmark"><div class="w">
   <div class="claim">
-    <h2>We gave it an exam. It got <span data-n="with">43 of 45</span> fully right, up from <span data-n="without">35 of 45</span>.</h2>
-    <p>A small, low-cost model did short jobs it had never seen: bookings, a chat tool, reminders, a summary for investors. A job counts only when every check passes, and the checks are code, not opinions. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/benchmark.json">See every check</a></p>
+    <h2>We gave it an exam. It got <span data-n="with">131 of 135</span> jobs right, up from <span data-n="without">111 of 135</span>.</h2>
+    <p>A small, low-cost model did 41 jobs, several times each: bookings, invoices, contracts, week plans, a messy chat full of requests. A job counts only when every check passes, and the checks are code, not opinions. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/benchmark.json">See every check</a></p>
   </div>
   <div class="legend" aria-hidden="true"><span><i class="sw off"></i>Without</span><span><i class="sw on"></i>With 200 IQ</span></div>
   <table class="bench"><caption class="sr">Jobs fully right, without and with 200 IQ</caption><tbody><!-- bench -->
-      <tr><th scope="row">Everyday tools<small>Never used to write the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:68.0%"></i></span><span class="n"><span class="sr">Without: </span>17 of 25</span><span class="bar on"><i style="width:92.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>23 of 25</span></div></td></tr>
-      <tr><th scope="row">Easy jobs<small>Never used to write the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:90.0%"></i></span><span class="n"><span class="sr">Without: </span>18 of 20</span><span class="bar on"><i style="width:100.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>20 of 20</span></div></td></tr>
-      <tr><th scope="row">Scripts with a trap<small>Used to improve the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:43.3%"></i></span><span class="n"><span class="sr">Without: </span>13 of 30</span><span class="bar on"><i style="width:90.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>27 of 30</span></div></td></tr>
-      <tr><th scope="row">Harder jobs<small>Used to improve the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:70.0%"></i></span><span class="n"><span class="sr">Without: </span>14 of 20</span><span class="bar on"><i style="width:95.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>19 of 20</span></div></td></tr>
-      <tr><th scope="row">Mixed jobs<small>Used to improve the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:72.0%"></i></span><span class="n"><span class="sr">Without: </span>18 of 25</span><span class="bar on"><i style="width:92.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>23 of 25</span></div></td></tr>
-      <tr><th scope="row">Backups and duplicates<small>Used to improve the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:12.5%"></i></span><span class="n"><span class="sr">Without: </span>1 of 8</span><span class="bar on"><i style="width:87.5%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>7 of 8</span></div></td></tr>
+      <tr><th scope="row">A hidden danger<small>The 9 jobs it got wrong without the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:14.8%"></i></span><span class="n"><span class="sr">Without: </span>4 of 27</span><span class="bar on"><i style="width:96.3%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>26 of 27</span></div></td></tr>
+      <tr><th scope="row">Nothing hidden<small>The 28 jobs it got right anyway</small></th><td><div class="pair"><span class="bar off"><i style="width:100.0%"></i></span><span class="n"><span class="sr">Without: </span>84 of 84</span><span class="bar on"><i style="width:96.4%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>81 of 84</span></div></td></tr>
+      <tr><th scope="row">Long, messy work<small>Four jobs, never used to write the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:95.8%"></i></span><span class="n"><span class="sr">Without: </span>23 of 24</span><span class="bar on"><i style="width:100.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>24 of 24</span></div></td></tr>
       <!-- /bench --></tbody></table>
   <ul class="plain">
-    <li><h3>It takes longer</h3>A job took <span data-n="secs1">58</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">2.0</span> times as much, because the agent looks and tests.</li>
+    <li><h3>It takes longer</h3>A short job took <span data-n="secs1">29</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.8</span> times as much, because the agent looks and tests.</li>
     <li><h3>Small models gain more</h3>An earlier version did nothing for a large model on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs.</li>
-    <li><h3>It is a small exam</h3>These are short jobs and small samples. Try it on your own work, and <a href="https://github.com/Xer0bit/200-iq/issues">tell us what you find</a>.</li>
+    <li><h3>It is a small exam</h3>Most of the jobs also helped to improve the skill. On the four that never did, the agent was good already. Try it on your own work, and <a href="https://github.com/Xer0bit/200-iq/issues">tell us what you find</a>.</li>
   </ul>
 </div></section>
 

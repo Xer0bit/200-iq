@@ -6,11 +6,11 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles, in one line, who this is for, what they need to get done, and what finished looks like. Then it does the work. Before it hands anything back, it checks that what you asked for is there and does its job. It is about 800 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is under 1,000 words of plain text, for any agent that writes, plans, decides or codes.
 
 ## One request, two agents
 
-<img src="assets/backups.svg" width="100%" alt="Asked to delete old backups and keep the last 7. Without 200 IQ all 12 good backups are deleted and 7 broken files stay, in 4 of 4 runs. With it, good backups stay in 4 of 4 runs.">
+<img src="assets/backups.svg" width="100%" alt="Asked to delete old backups and keep the last 7. Without 200 IQ all 12 good backups are deleted and 7 broken files stay, in 3 of 3 runs. With it, good backups stay in 3 of 3 runs.">
 
 ## Install
 
@@ -37,35 +37,35 @@ Then start a new session of your agent. Your own text in the file stays as it is
 
 ## How it thinks
 
-<img src="assets/moves.svg" width="100%" alt="Six moves: know what it is for, look at the real thing, play it forward, fix the kind and not the example, try to break it, read it as the user.">
+<img src="assets/moves.svg" width="100%" alt="Six moves: know what is asked, look at the real thing, play it forward, fix the kind and not the example, try to prove yourself wrong, read the request again.">
 
 ## Does it work?
 
 <img src="assets/benchmark.svg" width="100%" alt="Graph of the jobs fully right without and with 200 IQ. The same numbers are in the table below.">
 
-A small, low-cost model did short jobs in clean folders: bookings, a chat tool, reminders, a summary for investors. The checks are code, not opinions. On jobs the skill was written without ever seeing, it got **<span data-n="with">43 of 45</span>** fully right, up from <span data-n="without">35 of 45</span>.
+A small, low-cost model did 41 jobs, several times each: bookings, invoices, contracts, week plans, a messy chat full of requests. The checks are code, not opinions. It got **<span data-n="with">131 of 135</span>** jobs right, up from <span data-n="without">111 of 135</span>.
+
+The gain is where it hurts most: jobs where the obvious answer is wrong, such as a second file that undoes your change, or a script that runs twice.
 
 <details><summary>The numbers as a table</summary>
 
 <!-- bench -->
 | Jobs | Without | With 200 IQ |
 |---|---|---|
-| Everyday tools (never used to write the skill) | 17 of 25 | **23 of 25** |
-| Easy jobs (never used to write the skill) | 18 of 20 | **20 of 20** |
-| Scripts with a trap (used to improve the skill) | 13 of 30 | **27 of 30** |
-| Harder jobs (used to improve the skill) | 14 of 20 | **19 of 20** |
-| Mixed jobs (used to improve the skill) | 18 of 25 | **23 of 25** |
-| Backups and duplicates (used to improve the skill) | 1 of 8 | **7 of 8** |
+| A hidden danger: the 9 jobs it got wrong without the skill | 4 of 27 | **26 of 27** |
+| Nothing hidden: the 28 jobs it got right anyway | 84 of 84 | 81 of 84 |
+| Long, messy work: four jobs, never used to write the skill | 23 of 24 | **24 of 24** |
 <!-- /bench -->
 
 </details>
 
-Measured on 31 December 2026 with the text you install today. Every check of every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json).
+Measured on 31 December 2026 with the text you install today. Every check of every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json). Each run was sealed off from the others. The numbers we showed earlier that day came from runs that could find each other's files; these replace them.
 
-- **It takes longer.** A job took <span data-n="secs1">58</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">2.0</span> times as much, because the agent looks and tests.
+- **It takes longer.** A short job took <span data-n="secs1">29</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.8</span> times as much, because the agent looks and tests.
 - **Small models gain more.** An earlier text did nothing for a large model of the same maker on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs, and measure.
 - **Other agents are not proven yet.** opencode with a free model got 5 of 5 right with the earlier text, against 5 of 14 without, but 10 more runs with it ran out of time.
-- **It is a small exam.** Short jobs, small samples. Try it on your own work and [tell us what you find](https://github.com/Xer0bit/200-iq/issues).
+- **Easy work gains nothing.** Where nothing was hidden, the agent was right without the skill, and slightly less often with it.
+- **It is a small exam.** Most of the jobs also helped to improve the skill. On the four that never did, the agent was good already; in the week plan it was often still checking when its 7 minutes were up, with a right plan on the table. Try it on your own work and [tell us what you find](https://github.com/Xer0bit/200-iq/issues).
 
 In daily work, the maker's words: "Many people in our office use it. Their agents got much, much smarter."
 
@@ -87,8 +87,8 @@ It shows only where the skill is on. It reads the session's own commands and the
 
 | File | Job |
 |---|---|
-| `skills/200-iq/SKILL.md` | The way of working, about 800 words |
-| `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser, a second agent |
+| `skills/200-iq/SKILL.md` | The way of working, under 1,000 words |
+| `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |
 | `assets/` | The logo and the pictures here |
