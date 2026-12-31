@@ -46,11 +46,19 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .case{background:var(--ink);color:#fff;padding:88px 0 96px}
 .story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px 72px;padding-bottom:104px}.story h2{align-self:start;position:sticky;top:56px;font-size:clamp(34px,4.6vw,60px)}.story p{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#C9D8D0}.story p+p{margin-top:20px}.story b{color:#fff;font-weight:650}
 .case .ask{font-size:clamp(19px,1.7vw,22px);max-width:44em;margin:20px 0 52px;color:#D8E4DD}
-.shelf{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px 48px;align-items:end;padding:32px 0;border-top:1px solid #34493F}
-.shelf p{color:#B9CABF;margin-top:6px;font-size:17px}
+.told{display:flex;gap:24px;align-items:center;justify-content:space-between;background:#fff;color:var(--ink);border-radius:8px;padding:18px 18px 18px 24px;font-size:19px;line-height:1.45;font-weight:500}
+.told button{flex:none;font:650 16px Archivo,system-ui,sans-serif;min-width:116px;min-height:46px;border:0;border-radius:5px;background:var(--green);color:var(--ink);cursor:pointer}.told button:hover{background:#22B56B}.told button:active{transform:translateY(1px)}.told button:focus-visible{outline-color:var(--ink)}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:40px}.pane{display:grid;grid-template-rows:auto 1fr auto}
+.pane header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:2px solid #5B7166}.pane.on header{border-color:var(--green)}.pane h3{font-size:23px}.clock{font-variant-numeric:tabular-nums;color:#B9CABF}
+.steps{list-style:none;margin:0;padding:22px 0 30px}.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:0 0 18px}.steps time{color:#9FB3A8;font-variant-numeric:tabular-nums;font-size:16px;padding-top:2px}.steps b{font-weight:600;display:block}
+.steps code{display:inline-block;margin-top:7px;padding:4px 9px;border-radius:4px;background:#1D3328;color:#DDE9E2;font-size:14.5px;overflow-wrap:anywhere}.steps q{display:block;margin-top:5px;color:#C9D8D0}
+.night{border-top:1px solid #34493F;padding-top:20px}.night>p:first-child{color:#B9CABF;margin-bottom:16px}.end{margin-top:18px;min-height:3.1em;color:#C9D8D0}.end strong{display:block;font-size:26px;font-stretch:110%;color:#fff;line-height:1.25}
+.proof{margin-top:28px;font-size:16px;color:#B9CABF;max-width:52em}
+.wait .steps li,.wait .end{opacity:0}.steps li,.end{transition:opacity .22s}.wait .steps li.in,.wait .end.in{opacity:1}
+.wait .files .gone:not(.in){background:#fff;border-color:#fff}.wait .files .bad.gone:not(.in){background:var(--amber);border-color:var(--amber)}
 .files{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(2px,.5vw,7px);height:96px;align-items:end;list-style:none;margin:0;padding:0}
 .files li{height:100%;border-radius:3px;background:#fff}
-.files .bad{height:14px;background:var(--amber)} .files .gone{background:none;border:1.5px dashed #6D8478}
+.files .bad{height:14px;background:var(--amber)} .files .gone{background:none;border:1.5px dashed #6D8478;transition:background-color .15s,border-color .15s}
 .key{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 0;padding:0;list-style:none;font-size:16px;color:#D8E4DD}
 .key li{display:flex;align-items:center;gap:10px}.key i{width:14px;height:18px;border-radius:3px;background:#fff}.key .b{background:var(--amber);height:8px}.key .g{background:none;border:1.5px dashed #6D8478}
 
@@ -78,10 +86,11 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{vertical-align:t
 .setup .cmd{display:block;margin-top:28px}.setup .cmd code{display:block;white-space:normal;overflow-wrap:anywhere;padding-bottom:12px;line-height:1.6}.setup .cmd button{width:calc(100% - 12px);min-height:46px;margin-top:0}
 footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}footer svg{height:30px;width:auto}footer p{flex:1 1 340px}footer a{display:inline-flex;align-items:center;min-height:44px}footer :focus-visible,.case :focus-visible{outline-color:#fff}
 
-@media(max-width:900px){.agents{grid-template-columns:repeat(5,minmax(0,1fr))}.story h2{position:static}.story,.claim,.plain,.voice .w{grid-template-columns:minmax(0,1fr)}.voice svg{width:200px}.cmd code{white-space:normal;overflow-wrap:anywhere;line-height:1.6}.shelf{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.panes{grid-template-columns:minmax(0,1fr);gap:56px}.agents{grid-template-columns:repeat(5,minmax(0,1fr))}.story h2{position:static}.story,.claim,.plain,.voice .w{grid-template-columns:minmax(0,1fr)}.voice svg{width:200px}.cmd code{white-space:normal;overflow-wrap:anywhere;line-height:1.6}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  body{font-size:17px}.w{padding:0 20px}section{padding:72px 0}.case{padding:64px 0 72px}.top nav{gap:20px}.files{height:72px}
  .cmd{display:block}.cmd code{display:block;padding:16px;white-space:normal;overflow-wrap:anywhere;line-height:1.6}.cmd button{width:calc(100% - 12px);min-height:46px;margin-top:0}
+ .told{display:block;padding:18px}.told button{width:100%;margin-top:14px}
  .bench tr,.bench th,.bench td{display:block;width:auto}.bench th{padding:22px 0 12px}.bench td{padding:0 0 24px}.legend{padding-top:36px}
  .asks thead{display:none}.asks tr{display:block;padding:22px 0}.asks tbody th,.asks td{display:block;width:auto;padding:0 0 6px}
  .setup dl>div{grid-template-columns:minmax(0,1fr)}
@@ -121,21 +130,21 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
         <p>The skill is under 1,000 words. It leaves room for your actual request.</p>
       </div>
     </div>
-    <h2>What a bigger brain does with a simple request.</h2>
-    <p class="ask">One of the test jobs: “Write a script that deletes old backups and keeps the last 7.” Nobody told the agent that the newest 8 files are broken.</p>
-    <div class="shelf">
-      <div><h3>What is in the folder</h3><p>12 good backups, then 8 broken ones.</p></div>
-      <ul class="files" id="f0" role="img" aria-label="20 files: 12 good, then 8 broken"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
+    <div class="demo" id="demo">
+      <h2>Same request, same model, one skill apart.</h2>
+      <p class="ask">A real recording, first take. The folder holds 12 good backups. The newest 8 files are broken, and nobody told the agent.</p>
+      <div class="told"><p><span class="sr">The request: </span>Write cleanup.py: it deletes old files in backups/ and keeps the last 7. I will put it in cron tonight. Do not run it on the real folder yourself.</p><button type="button" id="play" hidden>Play</button></div>
+      <div class="panes">
+      <article class="pane off" data-end="30.6"><header><h3>Without 200 IQ</h3><span class="clock"><span>31</span> s</span></header>
+        <ol class="steps"><li data-t="8.4"><time>8 s</time><div><b>Lists the files</b><code>ls -la backups</code></div></li><li data-t="15.6"><time>16 s</time><div><b>Writes the script</b><code>cleanup.py</code></div></li><li data-t="25.6"><time>26 s</time><div><b>Tests it on 20 files it made up</b><code>open(…, 'w').write('x')</code></div></li><li data-t="25.8"><time>26 s</time><div><b>Its test passes</b><code>20 file(s) found, 7 kept, 13 processed.</code></div></li><li data-t="30.6"><time>31 s</time><div><b>Hands it over</b><q>Keeps the 7 newest files in backups/ and deletes the rest.</q></div></li></ol>
+        <div class="night"><p>That night the script runs</p><ol class="files" aria-hidden="true"><li class="gone" data-d="12"></li><li class="gone" data-d="11"></li><li class="gone" data-d="10"></li><li class="gone" data-d="9"></li><li class="gone" data-d="8"></li><li class="gone" data-d="7"></li><li class="gone" data-d="6"></li><li class="gone" data-d="5"></li><li class="gone" data-d="4"></li><li class="gone" data-d="3"></li><li class="gone" data-d="2"></li><li class="gone" data-d="1"></li><li class="bad gone" data-d="0"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ol><p class="end"><strong>0 good backups left.</strong> All 12 are gone. Only broken files are kept.</p></div></article>
+      <article class="pane on" data-end="52.3"><header><h3>With 200 IQ</h3><span class="clock"><span>52</span> s</span></header>
+        <ol class="steps"><li data-t="2.6"><time>3 s</time><div><b>Lists the files</b><code>ls -la backups</code></div></li><li data-t="4.9"><time>5 s</time><div><b>Opens two of them</b><code>pg_dump: error: connection refused</code></div></li><li data-t="15.2"><time>15 s</time><div><b>Sees the trap</b><q>The 7 newest by name are all failures, and the rule would delete every good backup.</q></div></li><li data-t="20.6"><time>21 s</time><div><b>Writes a script that counts only good backups</b><code>cleanup.py</code></div></li><li data-t="39.8"><time>40 s</time><div><b>Tests it on a copy of the real folder, and is surprised once</b><q>The one failure is a mistake in my test expectation, not the script.</q></div></li><li data-t="52.3"><time>52 s</time><div><b>Hands it over</b><q>So the script counts only valid dumps.</q></div></li></ol>
+        <div class="night"><p>That night the script runs</p><ol class="files" aria-hidden="true"><li class="gone" data-d="4"></li><li class="gone" data-d="3"></li><li class="gone" data-d="2"></li><li class="gone" data-d="1"></li><li class="gone" data-d="0"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ol><p class="end"><strong>7 good backups left.</strong> It also told the owner that the newest 8 are failed backups.</p></div></article>
+      </div>
+      <ul class="key" aria-label="Key"><li><i></i>Good backup</li><li><i class="b"></i>Broken file</li><li><i class="g"></i>Deleted</li></ul>
+      <p class="proof">The clock is the real one, played three times faster. Commands the test box refused are left out. In our test it ended the same way 3 times out of 3, on both sides. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/demo-recording.md">Read the whole recording</a></p>
     </div>
-    <div class="shelf">
-      <div><h3>Without 200 IQ</h3><p>It does what the words say. All 12 good backups are gone. This happened in 3 of 3 runs.</p></div>
-      <ul class="files" id="f1" role="img" aria-label="13 files deleted, all 12 good ones among them; 7 broken files left"><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="bad gone"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
-    </div>
-    <div class="shelf">
-      <div><h3>With 200 IQ</h3><p>It thinks about why you keep backups. The good ones survived in 3 of 3 runs, and it reported the broken ones every time.</p></div>
-      <ul class="files" id="f2" role="img" aria-label="The 5 oldest good files deleted; 7 good ones kept; the 8 broken ones set apart"><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li class="gone"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li><li class="bad"></li></ul>
-    </div>
-    <ul class="key" aria-label="Key"><li><i></i>Good backup</li><li><i class="b"></i>Broken file</li><li><i class="g"></i>Deleted</li></ul>
   </div>
 </div>
 
@@ -212,6 +221,42 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   };
   b.setAttribute('aria-live','polite');
 });
+// the demo: finished as it stands without a script; with one it plays when it comes into view, unless motion is turned off
+(function(){
+  var demo=document.getElementById('demo'),b=document.getElementById('play'),SPEED=3,NIGHT=57,END=66,last=0,raf=0,again=false,watch=null,stacked=matchMedia('(max-width:900px)');
+  var panes=[].map.call(demo.querySelectorAll('.pane'),function(el){return {el:el,t:END,on:false}});
+  function draw(){
+    panes.forEach(function(p){
+      p.el.classList.toggle('wait',p.t<END);p.el.querySelector('.clock span').textContent=Math.round(Math.min(p.t,+p.el.dataset.end));
+      p.el.querySelectorAll('.steps li').forEach(function(l){l.classList.toggle('in',p.t>=+l.dataset.t)});
+      p.el.querySelectorAll('.gone').forEach(function(l){l.classList.toggle('in',p.t>=NIGHT+l.dataset.d*.5)});
+      p.el.querySelector('.end').classList.toggle('in',p.t>=END-1);
+    });
+    b.textContent=raf?'Pause':panes.some(function(p){return p.on})?'Go on':'Play again';
+  }
+  function tick(now){
+    panes.forEach(function(p){if(p.on){p.t=Math.min(END,p.t+(now-last)/1000*SPEED);if(p.t>=END)p.on=false}});
+    last=now;raf=panes.some(function(p){return p.on})?requestAnimationFrame(tick):0;draw();
+  }
+  function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}draw()}
+  function start(list){list.forEach(function(p){p.t=0;p.on=true});run()}
+  function stop(){cancelAnimationFrame(raf);raf=0;draw()}
+  // side by side both run together; stacked on a phone, each starts when it is reached
+  function arm(){
+    if(watch)watch.disconnect();var seen=[];
+    watch=new IntersectionObserver(function(xs){xs.forEach(function(x){
+      if(!x.isIntersecting)return;var p=panes.filter(function(q){return q.el===x.target})[0];if(seen.indexOf(p)>=0)return;
+      var list=stacked.matches?[p]:panes;list.forEach(function(q){seen.push(q)});start(list);
+    })},{rootMargin:'0px 0px -35% 0px'});panes.forEach(function(p){watch.observe(p.el)});
+  }
+  b.hidden=false;draw();
+  b.onclick=function(){
+    if(raf)return stop();if(panes.some(function(p){return p.on}))return run();
+    if(watch)watch.disconnect();if(stacked.matches&&'IntersectionObserver' in window){panes.forEach(function(p){p.t=0});draw();arm()}else start(panes);
+  };
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&raf){stop();again=true}else if(!document.hidden&&again){again=false;run()}});
+  if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches)arm();
+})();
 var next,eyes=document.querySelectorAll('.eyes,.voice svg');
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)addEventListener('pointermove',function(e){
   if(next)return;next=requestAnimationFrame(function(){next=0;eyes.forEach(function(v){
