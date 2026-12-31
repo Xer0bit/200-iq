@@ -32,6 +32,8 @@ This adds the skill to `AGENTS.md`, the file most coding agents read by themselv
 
 Small coding jobs in clean folders. A job counts only when every check passes, and the checks are code, not opinions. The skill was never tuned on these jobs.
 
+**These numbers are for the first text of the skill.** The text was improved on 31 December 2026 (try what must be refused, start from the purpose, two at once, limits that add up) and the new text has not been measured yet.
+
 | Tested with | Without | With |
 |---|---|---|
 | A small, cheap model (30 runs each) | 15 of 30 fully right | **28 of 30** |
