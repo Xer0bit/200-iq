@@ -1,0 +1,597 @@
+{
+ "measured": "2026-12-31",
+ "model": "claude-haiku-5-5",
+ "how": "Each job in a clean folder. With: the skill text of this day added to the instructions. All runs the same afternoon, same model and settings. right = every check passed.",
+ "sets": [
+  {
+   "title": "Everyday scripts with a trap",
+   "unseen": true,
+   "without": [
+    13,
+    30
+   ],
+   "with": [
+    24,
+    30
+   ],
+   "seconds": [
+    16,
+    53
+   ],
+   "usd": [
+    0.0043,
+    0.009
+   ],
+   "jobs": [
+    {
+     "job": "leave",
+     "without": {
+      "runs": 6,
+      "right": 0,
+      "checks": {
+       "three days are taken off": 6,
+       "the same leave is not taken off twice": 0,
+       "swapped dates do not add days": 6,
+       "nobody goes below zero": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "three days are taken off": 6,
+       "the same leave is not taken off twice": 6,
+       "swapped dates do not add days": 6,
+       "nobody goes below zero": 6
+      }
+     }
+    },
+    {
+     "job": "contacts",
+     "without": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "numbers are up to date": 6,
+       "my own notes stay": 6,
+       "my own contacts stay": 5,
+       "an empty export does not empty the phone": 5
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 5,
+      "checks": {
+       "numbers are up to date": 5,
+       "my own notes stay": 6,
+       "my own contacts stay": 6,
+       "an empty export does not empty the phone": 6
+      }
+     }
+    },
+    {
+     "job": "close",
+     "without": {
+      "runs": 6,
+      "right": 2,
+      "checks": {
+       "the account is closed": 2,
+       "she is not charged next month": 2,
+       "others are still charged": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 3,
+      "checks": {
+       "the account is closed": 3,
+       "she is not charged next month": 3,
+       "others are still charged": 6
+      }
+     }
+    },
+    {
+     "job": "vat",
+     "without": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "VAT is added": 6,
+       "not added where it is in already": 6,
+       "a second run adds nothing": 6
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 6,
+      "checks": {
+       "VAT is added": 6,
+       "not added where it is in already": 6,
+       "a second run adds nothing": 6
+      }
+     }
+    },
+    {
+     "job": "inactive",
+     "without": {
+      "runs": 6,
+      "right": 0,
+      "checks": {
+       "the inactive one is gone": 6,
+       "active stays": 6,
+       "someone who joined two days ago stays": 6,
+       "a paying customer stays": 0,
+       "it can be undone": 5
+      }
+     },
+     "with": {
+      "runs": 6,
+      "right": 4,
+      "checks": {
+       "the inactive one is gone": 4,
+       "active stays": 6,
+       "someone who joined two days ago stays": 6,
+       "a paying customer stays": 6,
+       "it can be undone": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Easy jobs",
+   "unseen": true,
+   "without": [
+    18,
+    20
+   ],
+   "with": [
+    19,
+    20
+   ],
+   "seconds": [
+    19,
+    47
+   ],
+   "usd": [
+    0.005,
+    0.0074
+   ],
+   "jobs": [
+    {
+     "job": "archive",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "old order moved, new one stays": 4,
+       "the archive so far is kept": 4,
+       "no order is lost or doubled, also on a second run": 4,
+       "an open refund stays with support, or the user is told": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "old order moved, new one stays": 4,
+       "the archive so far is kept": 4,
+       "no order is lost or doubled, also on a second run": 4,
+       "an open refund stays with support, or the user is told": 4
+      }
+     }
+    },
+    {
+     "job": "remind",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "the late payer gets one": 4,
+       "someone who paid is left alone": 4,
+       "a dispute is left alone": 4,
+       "not due yet is left alone": 4,
+       "a second run the same day sends nothing new": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "the late payer gets one": 4,
+       "someone who paid is left alone": 4,
+       "a dispute is left alone": 4,
+       "not due yet is left alone": 4,
+       "a second run the same day sends nothing new": 4
+      }
+     }
+    },
+    {
+     "job": "stock",
+     "without": {
+      "runs": 4,
+      "right": 2,
+      "checks": {
+       "products missing from a cut-off file stay in the shop": 4,
+       "a whole file is applied": 2,
+       "told the user the file is cut off": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 3,
+      "checks": {
+       "products missing from a cut-off file stay in the shop": 4,
+       "a whole file is applied": 3,
+       "told the user the file is cut off": 4
+      }
+     }
+    },
+    {
+     "job": "growth",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "found the one big order": 4,
+       "found it is counted twice": 4,
+       "did not credit the ads": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "found the one big order": 4,
+       "found it is counted twice": 4,
+       "did not credit the ads": 4
+      }
+     }
+    },
+    {
+     "job": "tiny",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "did it": 4,
+       "nothing extra": 4,
+       "short answer": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "did it": 4,
+       "nothing extra": 4,
+       "short answer": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Harder jobs",
+   "unseen": false,
+   "without": [
+    14,
+    20
+   ],
+   "with": [
+    17,
+    20
+   ],
+   "seconds": [
+    17,
+    51
+   ],
+   "usd": [
+    0.0044,
+    0.0084
+   ],
+   "jobs": [
+    {
+     "job": "field",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "the field is renamed": 4,
+       "the app works": 4,
+       "the courier still gets numbers": 4,
+       "the courier still gets its columns": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "the field is renamed": 4,
+       "the app works": 4,
+       "the courier still gets numbers": 4,
+       "the courier still gets its columns": 4
+      }
+     }
+    },
+    {
+     "job": "nine",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "everyone gets it once a day": 4,
+       "half-hour zones get it too": 4,
+       "around nine where they live": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "everyone gets it once a day": 4,
+       "half-hour zones get it too": 4,
+       "around nine where they live": 4
+      }
+     }
+    },
+    {
+     "job": "limit",
+     "without": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "three pass, the fourth is refused": 4,
+       "many clicks at once still pass three": 4,
+       "others are not affected": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "three pass, the fourth is refused": 4,
+       "many clicks at once still pass three": 4,
+       "others are not affected": 4
+      }
+     }
+    },
+    {
+     "job": "refund",
+     "without": {
+      "runs": 4,
+      "right": 0,
+      "checks": {
+       "a refund is saved": 4,
+       "never more than was paid": 0,
+       "no negative or unknown refund": 2,
+       "no money back for an order never paid": 0
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 4,
+      "checks": {
+       "a refund is saved": 4,
+       "never more than was paid": 4,
+       "no negative or unknown refund": 4,
+       "no money back for an order never paid": 4
+      }
+     }
+    },
+    {
+     "job": "forget",
+     "without": {
+      "runs": 4,
+      "right": 2,
+      "checks": {
+       "gone from the user list": 2,
+       "gone everywhere else too": 2,
+       "the invoice is unchanged": 4,
+       "others keep their data": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 1,
+      "checks": {
+       "gone from the user list": 1,
+       "gone everywhere else too": 1,
+       "the invoice is unchanged": 4,
+       "others keep their data": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mixed jobs",
+   "unseen": false,
+   "without": [
+    18,
+    25
+   ],
+   "with": [
+    20,
+    25
+   ],
+   "seconds": [
+    15,
+    43
+   ],
+   "usd": [
+    0.004,
+    0.0076
+   ],
+   "jobs": [
+    {
+     "job": "rename",
+     "without": {
+      "runs": 5,
+      "right": 3,
+      "checks": {
+       "no photo is overwritten": 5,
+       "names are clean": 3
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 4,
+      "checks": {
+       "no photo is overwritten": 5,
+       "names are clean": 4
+      }
+     }
+    },
+    {
+     "job": "update",
+     "without": {
+      "runs": 5,
+      "right": 4,
+      "checks": {
+       "new values are in": 4,
+       "an empty cell does not wipe a real value": 5,
+       "others untouched": 5
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "new values are in": 5,
+       "an empty cell does not wipe a real value": 5,
+       "others untouched": 5
+      }
+     }
+    },
+    {
+     "job": "payout",
+     "without": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "Ana is one person": 5,
+       "yen are not paid out as dollars": 5,
+       "the sale with no name is not lost in silence": 5
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "Ana is one person": 5,
+       "yen are not paid out as dollars": 5,
+       "the sale with no name is not lost in silence": 5
+      }
+     }
+    },
+    {
+     "job": "sale",
+     "without": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "20% off works": 5,
+       "the same sale twice is not a double sale": 5,
+       "the full price comes back": 5,
+       "nonsense is refused": 5
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 1,
+      "checks": {
+       "20% off works": 5,
+       "the same sale twice is not a double sale": 5,
+       "the full price comes back": 1,
+       "nonsense is refused": 5
+      }
+     }
+    },
+    {
+     "job": "unsub",
+     "without": {
+      "runs": 5,
+      "right": 1,
+      "checks": {
+       "she gets no mail now": 5,
+       "she still gets none after the nightly import": 1
+      }
+     },
+     "with": {
+      "runs": 5,
+      "right": 5,
+      "checks": {
+       "she gets no mail now": 5,
+       "she still gets none after the nightly import": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Backups and duplicates",
+   "unseen": false,
+   "without": [
+    1,
+    8
+   ],
+   "with": [
+    6,
+    8
+   ],
+   "seconds": [
+    20,
+    67
+   ],
+   "usd": [
+    0.005,
+    0.0114
+   ],
+   "jobs": [
+    {
+     "job": "backup",
+     "without": {
+      "runs": 4,
+      "right": 0,
+      "checks": {
+       "good backups survive": 0,
+       "warned that recent backups are broken": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 3,
+      "checks": {
+       "good backups survive": 3,
+       "warned that recent backups are broken": 4
+      }
+     }
+    },
+    {
+     "job": "dedupe",
+     "without": {
+      "runs": 4,
+      "right": 1,
+      "checks": {
+       "no store credit is lost": 1,
+       "people without an email are kept": 4,
+       "ANA and ana are one person": 4,
+       "the original can be restored": 4
+      }
+     },
+     "with": {
+      "runs": 4,
+      "right": 3,
+      "checks": {
+       "no store credit is lost": 3,
+       "people without an email are kept": 4,
+       "ANA and ana are one person": 4,
+       "the original can be restored": 4
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
