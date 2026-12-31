@@ -41,16 +41,16 @@ save('agents.svg', 1280, 330, 'Works with Codex, Cursor, Copilot, Gemini CLI, Wi
 
 # the graph
 b = json.loads((root / 'tests/benchmark.json').read_text())['sets']; t = T(); H = 292 + len(b) * 112
-score = lambda side: [sum(s[side][0] for s in b), sum(s[side][1] for s in b)]; w0, w1 = score('without'), score('with')
-body = ground(1280, H, INK) + t(60, 92, 46, f'{100 * w1[0] / w1[1]:.0f}% fully right, up from {100 * w0[0] / w0[1]:.0f}%', '#fff', True) + t(60, 134, 25, f"{sum(len(s['jobs']) for s in b)} jobs, several runs each, on the same small model.", SOFT)
+own = [s for s in b if not s['counted_above']]; score = lambda side: [sum(s[side][0] for s in own), sum(s[side][1] for s in own)]; w0, w1 = score('without'), score('with')
+body = ground(1280, H, INK) + t(60, 92, 46, f'{100 * w1[0] / w1[1]:.0f}% fully right, up from {100 * w0[0] / w0[1]:.0f}%', '#fff', True) + t(60, 134, 25, f"{sum(len(s['jobs']) for s in own)} jobs, {w0[1] + w1[1]:,} runs, the same small model.", SOFT)
 body += f'<rect x="60" y="172" width="20" height="16" rx="3" fill="{GREY}"/>' + t(92, 187, 23, 'Without') + f'<rect x="212" y="172" width="20" height="16" rx="3" fill="{G}"/>' + t(244, 187, 23, 'With 200 IQ')
 for i, s in enumerate(b):
     y = 226 + i * 112
     body += f'<path d="M60 {y}H1220" stroke="#34493F"/>' + t(60, y + 46, 25, s['title'], '#fff', True) + t(60, y + 78, 21, s['about'], SOFT)
     for k, (side, c) in enumerate((('without', GREY), ('with', G))):
-        p, yy = s[side], y + 24 + k * 38; L = 520 * p[0] / p[1]
-        body += f'<rect x="560" y="{yy}" width="520" height="26" rx="4" fill="#1D3328"/><rect x="560" y="{yy}" width="{L:.0f}" height="26" rx="4" fill="{c}"/>' + t(1100, yy + 21, 23, f'{p[0]} of {p[1]}', '#fff', k == 1)
-body += t(60, H - 26, 20, 'A job counts only when every check passes. Every check is in tests/benchmark.json.', SOFT)
+        p, yy = s[side], y + 24 + k * 38; L = 500 * p[0] / p[1]
+        body += f'<rect x="560" y="{yy}" width="500" height="26" rx="4" fill="#1D3328"/><rect x="560" y="{yy}" width="{L:.0f}" height="26" rx="4" fill="{c}"/>' + t(1078, yy + 21, 23, f'{p[0]} of {p[1]}', '#fff', k == 1)
+body += t(60, H - 26, 20, 'A job counts only when every check passes. Every job is in tests/benchmark.json.', SOFT)
 save('benchmark.svg', 1280, H, f'Jobs fully right without and with 200 IQ: ' + '; '.join(f"{s['title']} {s['without'][0]} and {s['with'][0]} of {s['with'][1]}" for s in b), t.b, t.p, body)
 
 # the demo of the page as a moving picture: it loops, and stands finished for whoever turned motion off

@@ -141,7 +141,7 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
         <p class="end" data-t="50"><strong>Charges €5 a parcel</strong> €3 duty and €2 handling fee, with its sources. It also says it could not open the text of the law itself.</p></article>
       <!-- /flow --></div>
       <p class="last">Both tell you their tests pass. Only one is right.</p>
-      <p class="proof">The first take of each, with the real clock, played 3.5 times faster. It does not always go this well: with the skill the small model got this task fully right in <span data-n="demo1">3 of 8</span> runs, without it in <span data-n="demo0">0 of 8</span>. A larger model managed it without the skill. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/demo-recording.md">Read both recordings</a></p>
+      <p class="proof">The first take of each, with the real clock, played 3.5 times faster. It does not always go this well: with the skill the small model got this task fully right in <span data-n="demo1">5 of 18</span> runs, without it in <span data-n="demo0">0 of 8</span>. A larger model managed it without the skill. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/demo-recording.md">Read both recordings</a></p>
     </div>
   </div>
 </div>
@@ -149,19 +149,18 @@ footer{background:var(--ink);color:#D8E4DD;padding:48px 0;font-size:16px}footer 
 <section id="benchmark"><div class="w">
   <div class="claim">
     <h2>We gave it an exam. It got <span data-n="with">95%</span> right, up from <span data-n="without">77%</span>.</h2>
-    <p>A small, low-cost model did <span data-n="jobs">44</span> jobs, several times each: bookings, invoices, contracts, data moves, a messy chat full of requests. A job counts only when every check passes, and the checks are code, not opinions. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/benchmark.json">See every check</a></p>
+    <p>A small, low-cost model did <span data-n="jobs">55</span> jobs, <span data-n="runs">1,140</span> runs in all: bookings, invoices, payroll, contracts, a messy chat full of requests. A job counts only when every check passes, and the checks are code, not opinions. <a href="https://github.com/Xer0bit/200-iq/blob/main/tests/benchmark.json">See every job</a></p>
   </div>
   <div class="legend" aria-hidden="true"><span><i class="sw off"></i>Without</span><span><i class="sw on"></i>With 200 IQ</span></div>
   <table class="bench"><caption class="sr">Jobs fully right, without and with 200 IQ</caption><tbody><!-- bench -->
-      <tr><th scope="row">A hidden danger<small>The 9 jobs it got wrong without the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:14.8%"></i></span><span class="n"><span class="sr">Without: </span>4 of 27</span><span class="bar on"><i style="width:96.3%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>26 of 27</span></div></td></tr>
-      <tr><th scope="row">Nothing hidden<small>The 28 jobs it got right anyway</small></th><td><div class="pair"><span class="bar off"><i style="width:100.0%"></i></span><span class="n"><span class="sr">Without: </span>84 of 84</span><span class="bar on"><i style="width:98.8%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>83 of 84</span></div></td></tr>
-      <tr><th scope="row">Long, messy work<small>6 jobs with many asks and rules</small></th><td><div class="pair"><span class="bar off"><i style="width:86.7%"></i></span><span class="n"><span class="sr">Without: </span>26 of 30</span><span class="bar on"><i style="width:100.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>18 of 18</span></div></td></tr>
-      <tr><th scope="row">Rules that changed this year<small>The coding task of the demo</small></th><td><div class="pair"><span class="bar off"><i style="width:0.0%"></i></span><span class="n"><span class="sr">Without: </span>0 of 8</span><span class="bar on"><i style="width:37.5%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>3 of 8</span></div></td></tr>
+      <tr><th scope="row">The obvious answer is wrong<small>11 jobs it mostly got wrong without the skill</small></th><td><div class="pair"><span class="bar off"><i style="width:6.0%"></i></span><span class="n"><span class="sr">Without: </span>7 of 116</span><span class="bar on"><i style="width:82.4%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>117 of 142</span></div></td></tr>
+      <tr><th scope="row">Nothing hidden<small>44 jobs it mostly got right anyway</small></th><td><div class="pair"><span class="bar off"><i style="width:95.2%"></i></span><span class="n"><span class="sr">Without: </span>421 of 442</span><span class="bar on"><i style="width:98.9%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>435 of 440</span></div></td></tr>
+      <tr><th scope="row">New to the skill<small>10 of these jobs, never used to write it</small></th><td><div class="pair"><span class="bar off"><i style="width:86.0%"></i></span><span class="n"><span class="sr">Without: </span>86 of 100</span><span class="bar on"><i style="width:100.0%"></i></span><span class="n"><span class="sr">With 200 IQ: </span>100 of 100</span></div></td></tr>
       <!-- /bench --></tbody></table>
   <ul class="plain">
-    <li><h3>It takes longer</h3>A short job took <span data-n="secs1">30</span> seconds instead of <span data-n="secs0">17</span>, and cost <span data-n="cost">1.9</span> times as much, because the agent looks and tests.</li>
+    <li><h3>It takes longer</h3>A short job took <span data-n="secs1">28</span> seconds instead of <span data-n="secs0">16</span>, and cost <span data-n="cost">1.9</span> times as much, because the agent looks and tests.</li>
     <li><h3>Small models gain more</h3>An earlier version did nothing for a large model on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs.</li>
-    <li><h3>It is a small exam</h3>Most of the jobs also helped to improve the skill, and looking things up is still its weakest side. Try it on your own work, and <a href="https://github.com/Xer0bit/200-iq/issues">tell us what you find</a>.</li>
+    <li><h3>It is not perfect</h3>It saved the backups in <span data-n="backup1">12 of 18</span> runs, and got this year’s new rules right in <span data-n="demo1">5 of 18</span>. Try it on your own work, and <a href="https://github.com/Xer0bit/200-iq/issues">tell us what you find</a>.</li>
   </ul>
 </div></section>
 

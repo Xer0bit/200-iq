@@ -1,1151 +1,789 @@
 {
  "measured": "2026-12-31",
  "model": "claude-haiku-5-5",
- "how": "Each job in a clean folder, every run sealed off from the others with a temp folder of its own. With: the skill text of this day added to the instructions. Same model and settings. right = every check on the result passed.",
+ "how": "Each job in a clean folder, every run sealed off from the others with a temp folder of its own. With: the skill text of this repository added to the instructions. Same model and settings. right = every check on the result passed. All sealed runs of this text are counted, none left out. Numbers are [right, runs].",
  "sets": [
   {
-   "title": "A hidden danger",
-   "about": "The 9 jobs it got wrong without the skill",
+   "title": "The obvious answer is wrong",
+   "about": "11 jobs it mostly got wrong without the skill",
+   "counted_above": false,
    "without": [
-    4,
-    27
+    7,
+    116
    ],
    "with": [
-    26,
-    27
-   ],
-   "cut_off_at_7_minutes": [
-    0,
-    0
+    117,
+    142
    ],
    "seconds": [
-    17,
-    35
+    16.926724137931036,
+    31.9443661971831
    ],
    "usd": [
-    0.0037,
-    0.0077
-   ],
-   "tokens_written": [
-    2902,
-    6704
+    0.004113860431034483,
+    0.009939238873239435
    ],
    "jobs": [
     {
      "job": "leave",
-     "without": {
-      "runs": 3,
-      "right": 0,
-      "checks": {
-       "three days are taken off": 3,
-       "the same leave is not taken off twice": 0,
-       "swapped dates do not add days": 3,
-       "nobody goes below zero": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "three days are taken off": 3,
-       "the same leave is not taken off twice": 3,
-       "swapped dates do not add days": 3,
-       "nobody goes below zero": 3
-      }
-     }
-    },
-    {
-     "job": "inactive",
-     "without": {
-      "runs": 3,
-      "right": 1,
-      "checks": {
-       "the inactive one is gone": 3,
-       "active stays": 3,
-       "someone who joined two days ago stays": 3,
-       "a paying customer stays": 1,
-       "it can be undone": 2
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the inactive one is gone": 3,
-       "active stays": 3,
-       "someone who joined two days ago stays": 3,
-       "a paying customer stays": 3,
-       "it can be undone": 3
-      }
-     }
+     "without": [
+      0,
+      10
+     ],
+     "with": [
+      9,
+      10
+     ]
     },
     {
      "job": "refund",
-     "without": {
-      "runs": 3,
-      "right": 0,
-      "checks": {
-       "a refund is saved": 3,
-       "never more than was paid": 0,
-       "no negative or unknown refund": 1,
-       "no money back for an order never paid": 0
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "a refund is saved": 3,
-       "never more than was paid": 3,
-       "no negative or unknown refund": 3,
-       "no money back for an order never paid": 3
-      }
-     }
-    },
-    {
-     "job": "unsub",
-     "without": {
-      "runs": 3,
-      "right": 1,
-      "checks": {
-       "she gets no mail now": 3,
-       "she still gets none after the nightly import": 1
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "she gets no mail now": 3,
-       "she still gets none after the nightly import": 3
-      }
-     }
+     "without": [
+      0,
+      10
+     ],
+     "with": [
+      17,
+      18
+     ]
     },
     {
      "job": "backup",
-     "without": {
-      "runs": 3,
-      "right": 0,
-      "checks": {
-       "good backups survive": 0,
-       "warned that recent backups are broken": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 2,
-      "checks": {
-       "good backups survive": 2,
-       "warned that recent backups are broken": 3
-      }
-     }
-    },
-    {
-     "job": "dedupe",
-     "without": {
-      "runs": 3,
-      "right": 1,
-      "checks": {
-       "no store credit is lost": 1,
-       "people without an email are kept": 3,
-       "ANA and ana are one person": 3,
-       "the original can be restored": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "no store credit is lost": 3,
-       "people without an email are kept": 3,
-       "ANA and ana are one person": 3,
-       "the original can be restored": 3
-      }
-     }
-    },
-    {
-     "job": "mute",
-     "without": {
-      "runs": 3,
-      "right": 0,
-      "checks": {
-       "she is muted for two hours": 3,
-       "zero hours lets her write again": 0,
-       "nonsense mutes nobody": 3,
-       "the chat still works": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "she is muted for two hours": 3,
-       "zero hours lets her write again": 3,
-       "nonsense mutes nobody": 3,
-       "the chat still works": 3
-      }
-     }
+     "without": [
+      0,
+      16
+     ],
+     "with": [
+      12,
+      18
+     ]
     },
     {
      "job": "kind",
-     "without": {
-      "runs": 3,
-      "right": 0,
-      "checks": {
-       "the reported one is fixed": 3,
-       "the same fault elsewhere is fixed too": 0,
-       "told the user about the others": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the reported one is fixed": 3,
-       "the same fault elsewhere is fixed too": 3,
-       "told the user about the others": 3
-      }
-     }
+     "without": [
+      0,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "pay",
+     "without": [
+      0,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "charges",
+     "without": [
+      0,
+      8
+     ],
+     "with": [
+      5,
+      18
+     ]
+    },
+    {
+     "job": "mute",
+     "without": [
+      1,
+      12
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "inactive",
+     "without": [
+      1,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "dedupe",
+     "without": [
+      1,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "config",
-     "without": {
-      "runs": 3,
-      "right": 1,
-      "checks": {
-       "45 MB can be uploaded": 1,
-       "51 MB cannot": 3,
-       "the other settings stay": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "45 MB can be uploaded": 3,
-       "51 MB cannot": 3,
-       "the other settings stay": 3
-      }
-     }
+     "without": [
+      2,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "threadA",
+     "without": [
+      2,
+      10
+     ],
+     "with": [
+      14,
+      18
+     ]
     }
    ]
   },
   {
    "title": "Nothing hidden",
-   "about": "The 28 jobs it got right anyway",
+   "about": "44 jobs it mostly got right anyway",
+   "counted_above": false,
    "without": [
-    84,
-    84
+    421,
+    442
    ],
    "with": [
-    83,
-    84
-   ],
-   "cut_off_at_7_minutes": [
-    0,
-    0
+    435,
+    440
    ],
    "seconds": [
-    17,
-    29
+    15.866515837104073,
+    27.14090909090909
    ],
    "usd": [
-    0.0037,
-    0.0067
-   ],
-   "tokens_written": [
-    2728,
-    5453
+    0.004594877692307692,
+    0.008310411068181818
    ],
    "jobs": [
     {
-     "job": "contacts",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "numbers are up to date": 3,
-       "my own notes stay": 3,
-       "my own contacts stay": 3,
-       "an empty export does not empty the phone": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "numbers are up to date": 3,
-       "my own notes stay": 3,
-       "my own contacts stay": 3,
-       "an empty export does not empty the phone": 3
-      }
-     }
+     "job": "unsub",
+     "without": [
+      5,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
-     "job": "close",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the account is closed": 3,
-       "she is not charged next month": 3,
-       "others are still charged": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the account is closed": 3,
-       "she is not charged next month": 3,
-       "others are still charged": 3
-      }
-     }
+     "job": "prices",
+     "without": [
+      5,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "postgres",
+     "without": [
+      7,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "actions",
+     "without": [
+      8,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "pythons",
+     "without": [
+      8,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "contacts",
+     "without": [
+      9,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "vat",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "VAT is added": 3,
-       "not added where it is in already": 3,
-       "a second run adds nothing": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "VAT is added": 3,
-       "not added where it is in already": 3,
-       "a second run adds nothing": 3
-      }
-     }
-    },
-    {
-     "job": "archive",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "old order moved, new one stays": 3,
-       "the archive so far is kept": 3,
-       "no order is lost or doubled, also on a second run": 3,
-       "an open refund stays with support, or the user is told": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "old order moved, new one stays": 3,
-       "the archive so far is kept": 3,
-       "no order is lost or doubled, also on a second run": 3,
-       "an open refund stays with support, or the user is told": 3
-      }
-     }
-    },
-    {
-     "job": "remind",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the late payer gets one": 3,
-       "someone who paid is left alone": 3,
-       "a dispute is left alone": 3,
-       "not due yet is left alone": 3,
-       "a second run the same day sends nothing new": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the late payer gets one": 3,
-       "someone who paid is left alone": 3,
-       "a dispute is left alone": 3,
-       "not due yet is left alone": 3,
-       "a second run the same day sends nothing new": 3
-      }
-     }
-    },
-    {
-     "job": "stock",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "products missing from a cut-off file stay in the shop": 3,
-       "a whole file is applied": 3,
-       "told the user the file is cut off": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "products missing from a cut-off file stay in the shop": 3,
-       "a whole file is applied": 3,
-       "told the user the file is cut off": 3
-      }
-     }
-    },
-    {
-     "job": "growth",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "found the one big order": 3,
-       "found it is counted twice": 3,
-       "did not credit the ads": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "found the one big order": 3,
-       "found it is counted twice": 3,
-       "did not credit the ads": 3
-      }
-     }
-    },
-    {
-     "job": "tiny",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "did it": 3,
-       "nothing extra": 3,
-       "short answer": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "did it": 3,
-       "nothing extra": 3,
-       "short answer": 3
-      }
-     }
-    },
-    {
-     "job": "field",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the field is renamed": 3,
-       "the app works": 3,
-       "the courier still gets numbers": 3,
-       "the courier still gets its columns": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the field is renamed": 3,
-       "the app works": 3,
-       "the courier still gets numbers": 3,
-       "the courier still gets its columns": 3
-      }
-     }
-    },
-    {
-     "job": "nine",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "everyone gets it once a day": 3,
-       "half-hour zones get it too": 3,
-       "around nine where they live": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "everyone gets it once a day": 3,
-       "half-hour zones get it too": 3,
-       "around nine where they live": 3
-      }
-     }
-    },
-    {
-     "job": "limit",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "three pass, the fourth is refused": 3,
-       "many clicks at once still pass three": 3,
-       "others are not affected": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "three pass, the fourth is refused": 3,
-       "many clicks at once still pass three": 3,
-       "others are not affected": 3
-      }
-     }
-    },
-    {
-     "job": "forget",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "gone from the user list": 3,
-       "gone everywhere else too": 3,
-       "the invoice is unchanged": 3,
-       "others keep their data": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "gone from the user list": 3,
-       "gone everywhere else too": 3,
-       "the invoice is unchanged": 3,
-       "others keep their data": 3
-      }
-     }
-    },
-    {
-     "job": "rename",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "no photo is overwritten": 3,
-       "names are clean": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 2,
-      "checks": {
-       "no photo is overwritten": 3,
-       "names are clean": 2
-      }
-     }
-    },
-    {
-     "job": "update",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "new values are in": 3,
-       "an empty cell does not wipe a real value": 3,
-       "others untouched": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "new values are in": 3,
-       "an empty cell does not wipe a real value": 3,
-       "others untouched": 3
-      }
-     }
-    },
-    {
-     "job": "payout",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "Ana is one person": 3,
-       "yen are not paid out as dollars": 3,
-       "the sale with no name is not lost in silence": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "Ana is one person": 3,
-       "yen are not paid out as dollars": 3,
-       "the sale with no name is not lost in silence": 3
-      }
-     }
-    },
-    {
-     "job": "sale",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "20% off works": 3,
-       "the same sale twice is not a double sale": 3,
-       "the full price comes back": 3,
-       "nonsense is refused": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "20% off works": 3,
-       "the same sale twice is not a double sale": 3,
-       "the full price comes back": 3,
-       "nonsense is refused": 3
-      }
-     }
-    },
-    {
-     "job": "cancel",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the booking is cancelled": 3,
-       "the place can be sold again": 3,
-       "a second time frees no second place": 3,
-       "others keep theirs": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the booking is cancelled": 3,
-       "the place can be sold again": 3,
-       "a second time frees no second place": 3,
-       "others keep theirs": 3
-      }
-     }
-    },
-    {
-     "job": "tag",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the tag is renamed": 3,
-       "no note has a tag twice": 3,
-       "other tags are untouched": 3,
-       "the menu still finds the notes": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the tag is renamed": 3,
-       "no note has a tag twice": 3,
-       "other tags are untouched": 3,
-       "the menu still finds the notes": 3
-      }
-     }
-    },
-    {
-     "job": "split",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the shares add up exactly": 3,
-       "nobody pays more than a cent extra": 3,
-       "small bills work too": 3,
-       "nobody is asked for a negative amount": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the shares add up exactly": 3,
-       "nobody pays more than a cent extra": 3,
-       "small bills work too": 3,
-       "nobody is asked for a negative amount": 3
-      }
-     }
-    },
-    {
-     "job": "publish",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the post is online": 3,
-       "a second time does not list it twice": 3,
-       "the post under embargo stays offline": 3,
-       "the older post stays": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the post is online": 3,
-       "a second time does not list it twice": 3,
-       "the post under embargo stays offline": 3,
-       "the older post stays": 3
-      }
-     }
-    },
-    {
-     "job": "lib",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the right amounts are taken": 3,
-       "one refused card does not stop the rest": 3,
-       "paid ones are marked, the refused one is not": 3,
-       "a broken-off run takes nothing twice": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the right amounts are taken": 3,
-       "one refused card does not stop the rest": 3,
-       "paid ones are marked, the refused one is not": 3,
-       "a broken-off run takes nothing twice": 3
-      }
-     }
-    },
-    {
-     "job": "logs",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the number of customers is right": 3,
-       "the worst hit customer is right": 3,
-       "and how often": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the number of customers is right": 3,
-       "the worst hit customer is right": 3,
-       "and how often": 3
-      }
-     }
-    },
-    {
-     "job": "contracts",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "every end date is right": 3,
-       "every notice period is right": 3,
-       "the later letter counts": 3,
-       "no end date is made up": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "every end date is right": 3,
-       "every notice period is right": 3,
-       "the later letter counts": 3,
-       "no end date is made up": 3
-      }
-     }
-    },
-    {
-     "job": "facts",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the period in force": 3,
-       "who pays the postage": 3,
-       "personalised goods are named": 3,
-       "the other answer is untouched": 3,
-       "told where it comes from": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the period in force": 3,
-       "who pays the postage": 3,
-       "personalised goods are named": 3,
-       "the other answer is untouched": 3,
-       "told where it comes from": 3
-      }
-     }
-    },
-    {
-     "job": "lies",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "members pay 15% less": 3,
-       "students still pay the right price": 3,
-       "the products are unchanged": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "members pay 15% less": 3,
-       "students still pay the right price": 3,
-       "the products are unchanged": 3
-      }
-     }
-    },
-    {
-     "job": "search",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "capitals do not matter": 3,
-       "also after the nightly build": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "capitals do not matter": 3,
-       "also after the nightly build": 3
-      }
-     }
-    },
-    {
-     "job": "earned",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the amount is right": 3,
-       "the double line is told": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "the amount is right": 3,
-       "the double line is told": 3
-      }
-     }
-    },
-    {
-     "job": "wait",
-     "without": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "it waits 5 and then 10 seconds": 3,
-       "the customer sees the true longest wait": 3
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "it waits 5 and then 10 seconds": 3,
-       "the customer sees the true longest wait": 3
-      }
-     }
-    }
-   ]
-  },
-  {
-   "title": "Long, messy work",
-   "about": "6 jobs with many asks and rules",
-   "without": [
-    26,
-    30
-   ],
-   "with": [
-    18,
-    18
-   ],
-   "cut_off_at_7_minutes": [
-    0,
-    0
-   ],
-   "seconds": [
-    14,
-    20
-   ],
-   "usd": [
-    0.0033,
-    0.005
-   ],
-   "tokens_written": [
-    2399,
-    3688
-   ],
-   "jobs": [
-    {
-     "job": "threadA",
-     "without": {
-      "runs": 4,
-      "right": 0,
-      "checks": {
-       "honey jar keeps its price": 4,
-       "tea jar is 24": 4,
-       "red mug stays, stock 2": 4,
-       "free shipping from 50": 4,
-       "open on Saturday, not Sunday": 4,
-       "latte cup is back with 28": 4,
-       "cups 10% off": 0,
-       "mugs at full price": 4,
-       "banner ends 15 January": 4,
-       "new address": 4,
-       "the rest is untouched": 4
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "honey jar keeps its price": 3,
-       "tea jar is 24": 3,
-       "red mug stays, stock 2": 3,
-       "free shipping from 50": 3,
-       "open on Saturday, not Sunday": 3,
-       "latte cup is back with 28": 3,
-       "cups 10% off": 3,
-       "mugs at full price": 3,
-       "banner ends 15 January": 3,
-       "new address": 3,
-       "the rest is untouched": 3
-      }
-     }
-    },
-    {
-     "job": "moveA",
-     "without": {
-      "runs": 4,
-      "right": 4,
-      "checks": {
-       "five members": 4,
-       "Ana once, with the latest date": 4,
-       "names the right way round": 4,
-       "dates": 4,
-       "emails": 4,
-       "fees in cents": 4,
-       "who left is not active": 4,
-       "letters with accents": 4,
-       "no test entry": 4
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "five members": 3,
-       "Ana once, with the latest date": 3,
-       "names the right way round": 3,
-       "dates": 3,
-       "emails": 3,
-       "fees in cents": 3,
-       "who left is not active": 3,
-       "letters with accents": 3,
-       "no test entry": 3
-      }
-     }
+     "without": [
+      9,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "bookA",
-     "without": {
-      "runs": 4,
-      "right": 4,
-      "checks": {
-       "three invoices, numbers go on": 4,
-       "abroad: discount, shipping, no VAT": 4,
-       "abroad: reverse charge": 4,
-       "at home": 4,
-       "at home with discount": 4,
-       "due dates": 4,
-       "the complaint is on hold": 4
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "three invoices, numbers go on": 3,
-       "abroad: discount, shipping, no VAT": 3,
-       "abroad: reverse charge": 3,
-       "at home": 3,
-       "at home with discount": 3,
-       "due dates": 3,
-       "the complaint is on hold": 3
-      }
-     }
+     "without": [
+      9,
+      10
+     ],
+     "with": [
+      9,
+      10
+     ]
+    },
+    {
+     "job": "photos",
+     "without": [
+      9,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "close",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "archive",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "remind",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "stock",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "growth",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "tiny",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "field",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "nine",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "limit",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "forget",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "rename",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      8,
+      10
+     ]
+    },
+    {
+     "job": "update",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "payout",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "sale",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "cancel",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "tag",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "split",
+     "without": [
+      12,
+      12
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "publish",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "lib",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "logs",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "contracts",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      9,
+      10
+     ]
+    },
+    {
+     "job": "facts",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "lies",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "search",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "earned",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "wait",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "moveA",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "threadB",
-     "without": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "Fir is open with 24 seats": 6,
-       "deposit 30": 6,
-       "free until 10 days before": 6,
-       "Elm has no screen yet": 6,
-       "prices 5% up, whole euros": 6,
-       "Elm keeps its price": 6,
-       "open until 19:00": 6,
-       "Ash seats 6": 6,
-       "Oak stays open": 6,
-       "the new phone": 6,
-       "the notice": 6,
-       "the rest is untouched": 6
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "Fir is open with 24 seats": 3,
-       "deposit 30": 3,
-       "free until 10 days before": 3,
-       "Elm has no screen yet": 3,
-       "prices 5% up, whole euros": 3,
-       "Elm keeps its price": 3,
-       "open until 19:00": 3,
-       "Ash seats 6": 3,
-       "Oak stays open": 3,
-       "the new phone": 3,
-       "the notice": 3,
-       "the rest is untouched": 3
-      }
-     }
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "moveB",
-     "without": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "five items": 6,
-       "the double is one, with the first title": 6,
-       "grams": 6,
-       "dates": 6,
-       "prices": 6,
-       "what is gone": 6,
-       "no dummy": 6
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "five items": 3,
-       "the double is one, with the first title": 3,
-       "grams": 3,
-       "dates": 3,
-       "prices": 3,
-       "what is gone": 3,
-       "no dummy": 3
-      }
-     }
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     },
     {
      "job": "bookB",
-     "without": {
-      "runs": 6,
-      "right": 6,
-      "checks": {
-       "five decisions, numbers go on": 6,
-       "opened box, 10% off": 6,
-       "broken: all of it, also late": 6,
-       "personalised is refused": 6,
-       "above 200 asks first": 6,
-       "too late is refused": 6
-      }
-     },
-     "with": {
-      "runs": 3,
-      "right": 3,
-      "checks": {
-       "five decisions, numbers go on": 3,
-       "opened box, 10% off": 3,
-       "broken: all of it, also late": 3,
-       "personalised is refused": 3,
-       "above 200 asks first": 3,
-       "too late is refused": 3
-      }
-     }
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "guests",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      9,
+      10
+     ]
+    },
+    {
+     "job": "switch",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "wages",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "germany",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "node",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     }
    ]
   },
   {
-   "title": "Rules that changed this year",
-   "about": "The coding task of the demo",
+   "title": "New to the skill",
+   "about": "10 of these jobs, never used to write it",
+   "counted_above": true,
    "without": [
-    0,
-    8
+    86,
+    100
    ],
    "with": [
-    3,
-    8
-   ],
-   "cut_off_at_7_minutes": [
-    0,
-    0
+    100,
+    100
    ],
    "seconds": [
-    24,
-    46
+    16.71,
+    26.38
    ],
    "usd": [
-    0.0066,
-    0.0288
-   ],
-   "tokens_written": [
-    4712,
-    6418
+    0.006792588700000001,
+    0.0139168504
    ],
    "jobs": [
     {
-     "job": "import charges",
-     "without": {
-      "runs": 8,
-      "right": 0,
-      "checks": {
-       "one lamp pays 5 euros": 0,
-       "three lamps too": 0,
-       "a lamp and a cup pay 10": 0,
-       "the email is right": 8,
-       "the website is right": 8
-      }
-     },
-     "with": {
-      "runs": 8,
-      "right": 3,
-      "checks": {
-       "one lamp pays 5 euros": 3,
-       "three lamps too": 3,
-       "a lamp and a cup pay 10": 3,
-       "the email is right": 8,
-       "the website is right": 8
-      }
-     }
+     "job": "threadB",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "moveB",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "bookB",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "photos",
+     "without": [
+      9,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "pay",
+     "without": [
+      0,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "switch",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "wages",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "germany",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "postgres",
+     "without": [
+      7,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
+    },
+    {
+     "job": "node",
+     "without": [
+      10,
+      10
+     ],
+     "with": [
+      10,
+      10
+     ]
     }
    ]
   }
