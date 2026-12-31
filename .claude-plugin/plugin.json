@@ -1,0 +1,11 @@
+{
+  "name": "200-iq",
+  "version": "1.0.0",
+  "description": "Makes an agent find the danger in its own work and build the guard, instead of shipping a warning.",
+  "author": {
+    "name": "Xer0bit",
+    "url": "https://github.com/Xer0bit"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Xer0bit/200-iq"
+}

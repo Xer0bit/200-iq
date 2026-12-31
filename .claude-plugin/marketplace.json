@@ -1,0 +1,14 @@
+{
+  "name": "200-iq",
+  "owner": {
+    "name": "Xer0bit"
+  },
+  "plugins": [
+    {
+      "name": "200-iq",
+      "source": "./",
+      "description": "Makes an agent find the danger in its own work and build the guard, instead of shipping a warning."
+    }
+  ],
+  "description": "200 IQ: agents that build the guard instead of the warning"
+}
