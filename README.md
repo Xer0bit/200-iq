@@ -6,7 +6,7 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 1,100 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 2,200 words of plain text, for any agent that writes, plans, decides or codes.
 
 ## Same task, two ways of thinking
 
@@ -61,7 +61,7 @@ The gain is where it hurts most: jobs where the obvious answer is wrong, such as
 
 </details>
 
-Measured on 31 December 2026 with the text you install today. Every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json). Each run was sealed off from the others. All sealed runs of this text are counted, none left out. Earlier versions of this page showed three runs for each job, which is too few: some of those numbers were luck.
+Measured on 31 December 2026 with the earlier, shorter text ([commit 3ed1a0f](https://github.com/Xer0bit/200-iq/commit/3ed1a0f)). The text you install today adds steps for research, screens and planning, and has **not** had this full exam yet. Every job, and the model's name, are in [tests/benchmark.json](tests/benchmark.json). Each run was sealed off from the others. All sealed runs of this text are counted, none left out. Earlier versions of this page showed three runs for each job, which is too few: some of those numbers were luck.
 
 - **It takes longer.** A short job took <span data-n="secs1">28</span> seconds instead of <span data-n="secs0">16</span>, and cost <span data-n="cost">1.9</span> times as much, because the agent looks and tests.
 - **Small models gain more.** An earlier text did nothing for a large model of the same maker on easy work: 9 of 10 with it, 10 of 10 without. Give that one the hard jobs, and measure.
@@ -90,7 +90,7 @@ It shows only where the skill is on. It reads the session's own commands and the
 
 | File | Job |
 |---|---|
-| `skills/200-iq/SKILL.md` | The way of working, about 1,100 words |
+| `skills/200-iq/SKILL.md` | The way of working, about 2,200 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |
