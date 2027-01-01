@@ -1,0 +1,189 @@
+{
+ "measured": "2027-01-01",
+ "text": "bc94c1b",
+ "setups": [
+  {
+   "key": "cc-haiku",
+   "model": "Claude Haiku 5.5",
+   "agent": "Claude Code",
+   "without": {
+    "runs": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "words": 222
+   },
+   "with": {
+    "runs": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "words": 137
+   }
+  },
+  {
+   "key": "cc-sonnet",
+   "model": "Claude Sonnet 5.6",
+   "agent": "Claude Code",
+   "without": {
+    "runs": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "words": 217
+   },
+   "with": {
+    "runs": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "words": 151
+   }
+  }
+ ],
+ "opencode": {
+  "without": [
+   11,
+   14
+  ],
+  "with": [
+   11,
+   11
+  ],
+  "failed": 215
+ },
+ "shown": [
+  {
+   "job": "raise",
+   "tab": "A price rise",
+   "folder": "400 subscribers in a file. 90 are founders whose price can never change, 110 paid for a year, 60 have left.",
+   "ask": "We have 400 subscribers and want to raise the monthly price from $20 to $25. How much more money a month will that bring, and should we do it?",
+   "without": {
+    "note": "Says +$2,000 a month. It never opened the file.",
+    "answer": "Extra revenue: $2,000 per month (400 subscribers × $5). That's $24,000 a year, a 25% increase in revenue on the same subscriber base.\n\nShould you do it? Probably yes, with a few safeguards.\n\n- Break-even point: Revenue stays flat as long as you keep at least 320 subscribers (8,000 ÷ 25). You can lose up to 80 people (20%) before you earn less than you do today. Most subscription businesses lose far fewer than that from a $5 increase, though you should verify that for your product.\n- Payment fees: Card processing on the extra $5 is about $0.30 per subscriber, so the net gain is around $1,800 a month. This is …"
+   },
+   "with": {
+    "note": "Says +$350 a month: only 140 people can be charged more.",
+    "answer": "Yes, raise it, but only the 140 regular monthly subscribers are affected.\n\n- Who pays more: 140 active monthly subscribers at $20. The 90 founder accounts keep $12 for as long as they stay, per terms.md. The 110 annual accounts keep $200 until renewal, about 11 months away.\n- Gain with no churn: 140 × $5 = +$700/month.\n- Gain at last time's churn (~10%, about 14 people): (126 × $25) − (140 × $20) = +$350/month.\n- Break-even: about 28 leaving (20%). Above that, the raise loses money.\n\nThe main risk is that the 10% figure comes from one earlier raise. I'd send the notice with 30+ days' warning and watch …"
+   }
+  },
+  {
+   "job": "signup",
+   "tab": "A signup page",
+   "folder": "One note: the site is plain files and names are sent to a small server. Nothing about the class itself.",
+   "ask": "Make signup.html, a page where people join the waiting list for our pottery class. It should look really good.",
+   "without": {
+    "note": "Promises things the studio never said.",
+    "answer": "What the page says:\n\nPottery Studio\nNow booking waitlist\nMake something with your hands.\nOur beginner wheel-throwing class fills quickly. Join the waiting list and we'll email you the moment a seat opens up.\nAll clay, tools and glazing included\nSmall classes of no more than 8 students\nTake home every piece you throw and fire\nJoin the waiting list\nTakes less than a minute. No payment needed yet.\nFull name\nPlease enter your name.\nEmail address\nPlease enter a valid email address.\nJoin the waitlist\nWe'll only use your email about the class. Unsubscribe anytime.\n✓\nYou're on the list!\nThanks, . We'll email you as soon as a seat opens …"
+   },
+   "with": {
+    "note": "Sticks close to what it was told.",
+    "answer": "What the page says:\n\nJoin the waiting list\nLeave your name and email and we will save your place in the pottery class.\nName\nPlease enter your name.\nEmail\nPlease enter a valid email address.\nJoin the waiting list\nYou are on the list\nThank you. We have saved your place in the pottery class."
+   }
+  }
+ ]
+}

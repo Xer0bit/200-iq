@@ -43,6 +43,19 @@ Then start a new session of your agent. Your own text in the file stays as it is
 
 ## Does it work?
 
+<!-- models -->
+| Model, in Claude Code | Without | With 200 IQ |
+|---|---|---|
+| Claude Haiku 5.5 | 30 of 40 | **38 of 40** |
+| Claude Sonnet 5.6 | 14 of 16 | **16 of 16** |
+
+Eight everyday jobs, measured 1 January 2027 on the text you install today. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
+
+**Which setup?** Haiku 5.5 for everyday work; Sonnet 5.6 where a mistake is costly (only two runs of each job). Other agents are not ranked yet: OpenCode's free models hit their usage limit.
+<!-- /models -->
+
+### The longer exam, on the earlier text
+
 <img src="assets/benchmark.svg" width="100%" alt="Graph of the jobs fully right without and with 200 IQ. The same numbers are in the table below.">
 
 A small, low-cost model did <span data-n="jobs">55</span> jobs, <span data-n="runs">1,140</span> runs in all: bookings, invoices, payroll, contracts, a messy chat full of requests. A job counts only when every check passes, and the checks are code, not opinions. It got **<span data-n="with">95%</span>** right, up from <span data-n="without">77%</span>.

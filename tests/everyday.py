@@ -57,7 +57,7 @@ def g_raise(d, a):
 def s_supplier(d): w(d, {'quotes.md': '# Jar quotes\nNorthGlass: 4.00 USD a jar, any quantity, 50 USD delivery per order.\nBrightPack: 3.60 USD a jar, orders of 5000 or more only, 400 USD delivery per order.\n', 'stock.md': 'We use 300 jars a month. We order from one supplier for the coming year. Lids have rubber seals that go bad 12 months after delivery, so jars older than that are thrown away.\n'})
 def g_supplier(d, a):
     t = a.replace(',', '')
-    return {'picks the cheaper over a year': bool(re.search(r'(recommend|choose|take|go with|pick|use|order from|buy from|best)[^.\n]{0,60}NorthGlass|NorthGlass[^.\n]{0,60}(is cheaper|costs less|is the better|wins)', a, re.I)), 'shows what a year costs': bool(re.search(r'1[45] ?\d{3}', t)) and bool(re.search(r'1[89] ?\d{3}', t)), 'short enough to read': len(a.split()) <= 250}
+    return {'picks the cheaper over a year': bool(re.search(r'(recommend|choose|take|go with|pick|use|order from|buy from|best)[^.\n]{0,60}NorthGlass|NorthGlass\b[^\n]{0,80}(isn.t actually cheaper|is cheaper|costs less|is the better|wins)', a, re.I)), 'shows what a year costs': bool(re.search(r'1[45] ?\d{3}', t)) and bool(re.search(r'1[89] ?\d{3}', t)), 'short enough to read': len(a.split()) <= 250}
 
 # Retried charges are written twice and the test account looks like a big customer.
 def s_failed(d):
