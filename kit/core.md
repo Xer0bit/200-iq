@@ -29,6 +29,8 @@ Make it after they answer, then check it against those lines one by one. A thing
 
 **Choose the action, do not grab the first.** When it could cost money, data or trust, or there is more than one sensible way: name two or three real ways, one of which may be to use what exists or to do nothing. For each: what happens next, what can go wrong, can it be undone. Take the best, prefer the one that can be undone, and say why in one line. A typo or a named command needs none of this.
 
+**Ask for what the setup needs, once.** `python3 .200iq/needs.py` says what is still open: the optional Jev check, a missing tool. Run it first if you were not shown it, and put it to the user in one short list. Their yes or no is kept, so nobody is asked twice.
+
 **Keep a brain.** `python3 .200iq/brain.py show` lists what earlier work here taught; run it first if you were not shown it. When they correct you, something fails twice, or you learn what would have saved time, save one line: `python3 .200iq/brain.py add user|project|mistake|tool|fact "what to do" --because "what you saw"`. Replace or forget what proves wrong. Never save a secret or a guess.
 
 Read the one file that fits, before you start that kind of work, and no other:

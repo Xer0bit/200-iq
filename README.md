@@ -48,6 +48,8 @@ python3 200-iq/kit/ready.py ~/my-project --apply    # adds it to that project
 python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own text and settings stay
 ```
 
+**Agents setting this up for somebody:** `--apply` prints what to ask the user: Jev, and each tool that is missing. Put it to them in one short list, keep each answer with `python3 .200iq/needs.py yes|no NAME`, and do not choose for them.
+
 | What you get | How it works | Agent |
 |---|---|---|
 | **Agree before making** | Nothing new is created until the agent has shown what "done" means, what it needs from you, and you have answered. Say "just build it" to skip. | Claude Code |
@@ -58,7 +60,8 @@ python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own tex
 | **Look before "done"** | The agent is sent back once if it changed code or a page and never ran or looked at it. | Claude Code |
 | **A brain per project** | Lessons are kept in `.200iq/brain.json`, shown again next session, never passwords, and kept when you remove the setup. | Both (OpenCode reads it when told) |
 | **Right tool for the job** | It is told to find a good free tool, ask you once, install it itself without `sudo`, and try it. | Both |
-| **Optional second opinion** | `--apply --jev` asks [Jev](https://docs.typesafe.ai) before deleting, sending or paying. It needs `TYPESAFE_API_KEY` and sends the planned action and your request to TypeSafe. | Both |
+| **Asks what it needs** | At setup, and at the start of a session while something is open, you are asked once about Jev and each missing tool. Your answers are kept in the skill's own config, so a new project does not ask again; an answer given in one project wins there. Ask again: `python3 .200iq/needs.py again`. | Both (OpenCode when told) |
+| **Optional second opinion** | Say yes and it asks [Jev](https://docs.typesafe.ai) before deleting, sending or paying. It needs your own key: run `python3 .200iq/needs.py key` in your terminal and paste it there, hidden, never in the chat. It is kept in `~/.config/200-iq/config.json`, outside every project, readable only by you (`TYPESAFE_API_KEY` still works and wins), and it sends the planned action and your request to TypeSafe. Off until you say yes. | Both |
 
 **What has been tested.** The checks have code tests, including cases that must not trigger. Live runs saw an agent ask before making a poster, be refused a system install, and be held to three helpers. An early version got 21 of 21 questions about the user's own files right against 14 of 21 without; the setup has changed a lot since and that has **not** been measured again. It uses more tokens than the agent alone. The checks are keyword and log rules, so they can miss things or stop something harmless. OpenCode gets the text only. It needs `python3` and a Mac or Linux.
 

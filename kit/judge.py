@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Optional: asks Jev (TypeSafe) four yes/no questions about an action before it is taken. Code decides.
+"""Optional, and off until the user says yes (needs.py yes jev): asks Jev (TypeSafe) four yes/no questions about an action before it is taken. Code decides.
   judge.py "what you are about to do" --request "what the user actually asked"
-Sends those two texts to api.typesafe.ai with your TYPESAFE_API_KEY. Nothing else leaves the machine.
+Sends those two texts to api.typesafe.ai with your key (TYPESAFE_API_KEY, or the one kept by `needs.py key`). Nothing else leaves the machine.
 Prints GO or ASK. Any failure prints ASK: no answer is never a yes."""
 import json, os, sys, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brain import SECRET
+from needs import choices
+import config
 
 URL = 'https://api.typesafe.ai/v1/systemone'
 QUESTIONS = {
@@ -34,10 +36,13 @@ def ask(action, request, key, opener=urllib.request.urlopen):
 def main(argv, env=os.environ, opener=urllib.request.urlopen):
     if len(argv) != 3 or argv[1] != '--request' or not argv[0].strip() or not argv[2].strip(): sys.exit(__doc__)
     action, request = argv[0][:LIMIT], argv[2][:LIMIT]
-    if not env.get('TYPESAFE_API_KEY'): print('ASK: no TYPESAFE_API_KEY, so Jev was not asked. Judge it yourself.'); return
+    key = config.key(env)
+    if not key: print('ASK: no TypeSafe key, so Jev was not asked. Judge it yourself.'); return
     if SECRET.search(action + ' ' + request): print('ASK: the text looks like it holds a password or key, so nothing was sent.'); return
-    try: verdict, risks = decide(ask(action, request, env['TYPESAFE_API_KEY'], opener))
+    try: verdict, risks = decide(ask(action, request, key, opener))
     except Exception as e: print(f'ASK: Jev could not answer ({type(e).__name__}).'); return
     print(f"{verdict}: " + (f"risk: {', '.join(risks)}" if risks else 'no deleting, sending or spending seen') + ('' if verdict == 'GO' else '. Ask the user first.'))
 
-if __name__ == '__main__': main(sys.argv[1:])
+if __name__ == '__main__':
+    if choices().get('jev') != 'yes': print('OFF: the user has not said yes to Jev, so nothing was sent. Judge it yourself.')
+    else: main(sys.argv[1:])

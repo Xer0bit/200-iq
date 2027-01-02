@@ -3,19 +3,26 @@
   ready.py [DIR]            says which agents and tools are here. Changes nothing.
   ready.py [DIR] --apply    puts 200 IQ into the project (and the proof hook for Claude Code)
       add --sandbox         also turn on Claude Code's Bash sandbox for the project (needs bubblewrap and socat)
-      add --jev             also the optional Jev check: sends the action text to TypeSafe, needs TYPESAFE_API_KEY
+      add --jev / --no-jev  answer the Jev question now: it sends the action text to TypeSafe, needs your key
+      In a terminal it asks about Jev and missing tools; run by an agent, it prints what the agent must ask.
   ready.py [DIR] --remove   takes it out again
 It adds no plugin or MCP server and reads no key: it names what is missing and you decide."""
 import json, shutil, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import needs, tools
 A, Z = '<!-- 200-iq:start -->', '<!-- 200-iq:end -->'
 AGENTS = {'claude': ('Claude Code', 'CLAUDE.md'), 'opencode': ('OpenCode', 'AGENTS.md')}
-HOOKS = {'Stop': 'python3 "$CLAUDE_PROJECT_DIR"/.200iq/proof.py', 'SessionStart': 'python3 "$CLAUDE_PROJECT_DIR"/.200iq/brain.py show', 'PreToolUse': 'python3 "$CLAUDE_PROJECT_DIR"/.200iq/gate.py'}
-MATCH = {'PreToolUse': 'Write|Edit|MultiEdit|NotebookEdit|Bash'}
-GUARD = 'python3 "$CLAUDE_PROJECT_DIR"/.200iq/guard.py'
-GUARDED = 'Write|Edit|MultiEdit|NotebookEdit|Bash|Agent|Task|WebSearch|WebFetch'
-JEV = '\nBefore an action that might delete, send, publish or pay: `python3 .200iq/judge.py "what you will do" --request "what they asked"`. ASK means ask first. It is a second opinion: GO never replaces their approval rules.\n'
+RUN = 'python3 "$CLAUDE_PROJECT_DIR"/.200iq/'
+HOOKS = [   # event, command, which tools
+    ('Stop', RUN + 'proof.py', None),
+    ('SessionStart', RUN + 'brain.py show', None),
+    ('SessionStart', RUN + 'needs.py', None),
+    ('PreToolUse', RUN + 'gate.py', 'Write|Edit|MultiEdit|NotebookEdit|Bash'),
+    ('PreToolUse', RUN + 'guard.py', 'Write|Edit|MultiEdit|NotebookEdit|Bash|Agent|Task|WebSearch|WebFetch'),
+]
+PARTS = ('proof.py', 'brain.py', 'gate.py', 'guard.py', 'tools.py', 'config.py', 'needs.py', 'judge.py')
 KEEP = ('brain.json', '.gitignore')   # what the agent learned stays when the rest is removed
 
 def keys(path, key):
@@ -23,13 +30,16 @@ def keys(path, key):
     except Exception: return []
 
 def found():
-    return [a for a in AGENTS if shutil.which(a) or (a == 'opencode' and (Path.home() / '.opencode/bin/opencode').exists())]
+    # the desktop app puts no `claude` on the PATH, but it does keep ~/.claude
+    there = {'claude': Path.home() / '.claude', 'opencode': Path.home() / '.opencode/bin/opencode'}
+    return [a for a in AGENTS if shutil.which(a) or there[a].exists()]
 
 def report(d):
     yes = lambda *n: next((x for x in n if shutil.which(x)), None)
     lines = [f"agents: {', '.join(AGENTS[a][0] for a in found()) or 'none I know (Claude Code, OpenCode)'}"]
-    for name, cmds in (('git', ('git',)), ('python', ('python3',)), ('browser for screenshots', ('google-chrome', 'chromium', 'chromium-browser'))):
+    for name, cmds in (('git', ('git',)), ('python', ('python3',))):
         lines.append(f"{name}: {yes(*cmds) or 'MISSING'}")
+    lines.append(f"browser for screenshots: {'yes' if tools.browser() else 'MISSING'}")
     if 'claude' in found():
         s = '~/.claude/settings.json'
         lines += [f"Claude plugins: {', '.join(p.split('@')[0] for p in keys(s, 'enabledPlugins')) or 'none'}",
@@ -38,7 +48,16 @@ def report(d):
     if 'opencode' in found():
         lines.append(f"OpenCode MCP servers: {', '.join(keys('~/.config/opencode/opencode.json', 'mcp')) or 'none'}")
     lines.append(f"200 IQ in this project: {'yes' if (d / '.200iq').exists() else 'no'}")
+    mine, ours = Path.home() / '.claude/skills/200-iq/SKILL.md', HERE.parent / 'skills/200-iq/SKILL.md'
+    if 'claude' in found() and mine.exists() and ours.exists() and mine.read_text() != ours.read_text():
+        lines.append(f'Another version of the skill is in {mine.parent}. Claude Code uses that one first: ask the user whether to update it.')
     return '\n'.join(lines)
+
+def interview(path):
+    """A person is at the keyboard: ask them here. Enter means ask me later."""
+    for name, what, how in needs.open_questions(path):
+        a = input(f'\n{name}: {what}.\n  Needs: {how}\n  Do you want it? [y/n, Enter = later] ').strip().lower()
+        if a[:1] in ('y', 'n'): needs.choose('yes' if a[0] == 'y' else 'no', [name], path)
 
 def block(path, text):
     """Replace our block, or take it out when text is None. The user's own text stays as it is."""
@@ -55,15 +74,11 @@ def hook(d, on, sandbox=False):
     p = d / '.claude/settings.json'
     try: s = json.loads(p.read_text()) if p.exists() else {}
     except ValueError: sys.exit(f'{p} is not valid JSON. Nothing was changed.')
-    for event, cmd in HOOKS.items():
+    for event, cmd, match in HOOKS:
         rest = [e for e in s.get('hooks', {}).get(event, []) if not any(h.get('command') == cmd for h in e.get('hooks', []))]
-        if on: rest.append({**({'matcher': MATCH[event]} if event in MATCH else {}), 'hooks': [{'type': 'command', 'command': cmd, 'timeout': 10}]})
+        if on: rest.append({**({'matcher': match} if match else {}), 'hooks': [{'type': 'command', 'command': cmd, 'timeout': 10}]})
         if rest: s.setdefault('hooks', {})[event] = rest
         else: s.get('hooks', {}).pop(event, None)
-    pre = [e for e in s.get('hooks', {}).get('PreToolUse', []) if not any(h.get('command') == GUARD for h in e.get('hooks', []))]
-    if on: pre.append({'matcher': GUARDED, 'hooks': [{'type': 'command', 'command': GUARD, 'timeout': 10}]})
-    if pre: s.setdefault('hooks', {})['PreToolUse'] = pre
-    else: s.get('hooks', {}).pop('PreToolUse', None)
     if not s.get('hooks'): s.pop('hooks', None)
     mark = p.parent.parent / '.200iq/sandbox-was-added'
     if on and sandbox and 'sandbox' not in s: s['sandbox'] = {'enabled': True}; mark.parent.mkdir(exist_ok=True); mark.write_text('')
@@ -79,12 +94,16 @@ def main(argv):
     if '--apply' in argv:
         if not found(): sys.exit('Neither Claude Code nor OpenCode is installed. Nothing was changed.')
         (d / '.200iq').mkdir(exist_ok=True)
-        for f in [*(HERE / 'refs').glob('*.md'), HERE / 'proof.py', HERE / 'brain.py', HERE / 'gate.py', HERE / 'guard.py', HERE / 'tools.py', *([HERE / 'judge.py'] if '--jev' in argv else [])]: shutil.copy(f, d / '.200iq' / f.name)
-        (d / '.200iq/.gitignore').write_text('brain.json\nbrain.tmp\nbudget.json\n.lock\n')
-        if '--jev' not in argv: (d / '.200iq/judge.py').unlink(missing_ok=True)
-        text = (HERE / 'core.md').read_text() + (JEV if '--jev' in argv else '')
+        for f in [*(HERE / 'refs').glob('*.md'), *(HERE / p for p in PARTS)]: shutil.copy(f, d / '.200iq' / f.name)
+        (d / '.200iq/.gitignore').write_text('brain.json\nbrain.tmp\nbudget.json\nchoices.json\nchoices.tmp\n.lock\n')
+        text = (HERE / 'core.md').read_text()
         for a in found(): block(d / AGENTS[a][1], text)
         if 'claude' in found(): hook(d, True, '--sandbox' in argv)
+        answers = d / '.200iq/choices.json'
+        if '--jev' in argv or '--no-jev' in argv: needs.choose('no' if '--no-jev' in argv else 'yes', ['jev'], answers)
+        if sys.stdin.isatty() and sys.stdout.isatty(): interview(answers)
+        m = needs.message(answers)
+        if m: print(m + '\n')
     elif '--remove' in argv:
         for _, f in AGENTS.values(): block(d / f, None)
         hook(d, False)

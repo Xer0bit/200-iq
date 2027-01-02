@@ -8,6 +8,7 @@ from proof import since
 import gate
 
 LIMITS = {'helpers': 3, 'web': 20, 'same_command': 3}
+TMP = Path('/tmp').resolve()   # on a Mac /tmp is a link to /private/tmp
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\2\b", re.S)
 WRAPPERS = {'env', 'nohup', 'time', 'timeout', 'nice', 'command', 'xargs'}
 
@@ -32,7 +33,7 @@ def words_of(cmd):
 
 def outside(path, cwd):
     p = (cwd / Path(path).expanduser()).resolve()
-    return not (p.is_relative_to(cwd) and p != cwd) and not str(p).startswith('/tmp/')
+    return not (p.is_relative_to(cwd) and p != cwd) and not (p.is_relative_to(TMP) and p != TMP)
 
 def risk(command, cwd):
     """('deny' | 'ask', reason) or None."""
@@ -41,6 +42,7 @@ def risk(command, cwd):
         c = words_of(raw)
         if not c: prev = None; continue
         name, args = Path(c[0]).name, c[1:]; flags = [a for a in args if a.startswith('-')]; rest = [a for a in args if not a.startswith('-')]
+        if any('200-iq/config.json' in w for w in raw): return 'deny', 'That file holds the user\'s key. Use needs.py; it never shows the key.'
         if name in ('sudo', 'doas', 'su'): return 'deny', 'Nothing runs as administrator from here. Give the user the command to run themselves.'
         if '--break-system-packages' in args: return 'deny', 'Do not change the system Python. Use pipx or a project .venv.'
         if prev and prev[0] == '|' and name in ('sh', 'bash', 'zsh') and prev[1] in ('curl', 'wget'): return 'deny', 'Do not run a script straight from the internet. Download it, read it, then ask.'

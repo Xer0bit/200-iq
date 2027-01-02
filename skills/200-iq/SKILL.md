@@ -24,6 +24,8 @@ Before you plan, look at what is really in your hands: web search and page readi
 - **Ask for what only they have**, once, in one short list, each with why you need it and what you will do without it: access, a login they will type themselves, a photo, real numbers, a choice of taste, permission to send, buy, publish or delete. Never ask for a password or a key in the chat.
 - Keep working on everything that does not wait for their answer. When a tool is refused or missing, say what you could not check because of it.
 
+**Setting this skill up for somebody:** ask once, in one short list, whether they want the full setup from https://github.com/Xer0bit/200-iq (`kit/ready.py`), which adds checks in code, and Jev, a second opinion before deleting, sending or paying. Jev needs their own key, which they type themselves with `python3 .200iq/needs.py key`, and sends the planned action to TypeSafe. Name any tool their work needs that is missing. Do not choose for them.
+
 Learn fast: go to the best source first, take only what changes what you will do, try it at once, and let the result correct you.
 
 ## Find out what you do not know

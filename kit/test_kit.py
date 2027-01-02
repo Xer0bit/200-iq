@@ -1,5 +1,6 @@
 """python3 test_kit.py: install twice, keep the user's own things, remove cleanly, and when the hook speaks."""
-import json, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
+os.environ['IQ200_CONFIG'] = tempfile.mkdtemp() + '/c/config.json'; os.environ.pop('TYPESAFE_API_KEY', None)   # never the real one
 from pathlib import Path
 import ready, proof
 d = Path(tempfile.mkdtemp()); own_md = '# Mine\n\nUse tabs.\n'; own = {'permissions': {'allow': ['Read']}, 'hooks': {'Stop': [{'hooks': [{'type': 'command', 'command': 'echo mine'}]}]}}
@@ -8,7 +9,7 @@ ready.found = lambda: ['claude', 'opencode']
 run = lambda *a: ready.main([str(d), *a])
 run('--apply'); first = (d / 'CLAUDE.md').read_text(), (d / '.claude/settings.json').read_text(); run('--apply')
 assert first == ((d / 'CLAUDE.md').read_text(), (d / '.claude/settings.json').read_text()), 'second run changed something'
-assert 'Use tabs.' in first[0] and first[0].count('# 200 IQ') == 1 and 'echo mine' in first[1] and all(c.split('/')[-1] in first[1] for c in ready.HOOKS.values())
+assert 'Use tabs.' in first[0] and first[0].count('# 200 IQ') == 1 and 'echo mine' in first[1] and all(c.split('/')[-1] in first[1] for _, c, _ in ready.HOOKS)
 assert (d / 'AGENTS.md').exists() and (d / '.200iq/screens.md').exists() and all((d / '.200iq' / f).exists() for f in __import__('re').findall(r'\.200iq/(\w+\.md)', (d / 'CLAUDE.md').read_text()))
 run('--remove')
 assert (d / 'CLAUDE.md').read_text() == own_md and json.loads((d / '.claude/settings.json').read_text()) == own
@@ -65,9 +66,41 @@ ready.main([str(k), '--apply']); assert (k / '.200iq/brain.json').exists(); read
 assert (k / '.200iq/brain.json').exists() and not (k / '.200iq/screens.md').exists() and not (k / 'CLAUDE.md').exists()
 # the optional judge: off unless asked for, never sends without a key or with a secret, failure is never a yes
 import io, contextlib, judge
-k = Path(tempfile.mkdtemp()); ready.main([str(k), '--apply']); assert not (k / '.200iq/judge.py').exists() and 'judge.py' not in (k / 'CLAUDE.md').read_text()
-ready.main([str(k), '--apply', '--jev']); assert (k / '.200iq/judge.py').exists() and 'judge.py' in (k / 'CLAUDE.md').read_text()
-ready.main([str(k), '--apply']); assert not (k / '.200iq/judge.py').exists() and 'judge.py' not in (k / 'CLAUDE.md').read_text()
+k = Path(tempfile.mkdtemp()); ready.main([str(k), '--apply']); box2 = k / '.200iq'
+import os
+def nd(*a, key=None, f='needs.py'): return subprocess.run([sys.executable, str(box2 / f), *a], capture_output=True, text=True, env={**{x: y for x, y in os.environ.items() if x != 'TYPESAFE_API_KEY'}, **({'TYPESAFE_API_KEY': key} if key else {})})
+assert 'jev:' in nd().stdout and 'judge.py' not in nd().stdout, 'a new setup asks about Jev'
+assert nd('delete x', '--request', 'y', key='SECRETKEY', f='judge.py').stdout.startswith('OFF'), 'Jev was used without a yes'
+import config, needs, tools
+assert nd('no', *needs.names()).stdout.strip() == 'Saved.' and nd().stdout == '', 'an answered question is not asked again'
+ready.main([str(k), '--apply']); assert nd().stdout == '', 'an update forgot the answers'
+assert nd('yes', 'nope').returncode and nd('maybe', 'jev').returncode and nd('yes').returncode and nd().stdout == ''
+had_ = tools.TOOLS; tools.TOOLS = [('pdf', 'read', False, 'get-it')]; c_ = Path(tempfile.mkdtemp()) / 'choices.json'
+needs.choose('yes', ['pdf'], c_); assert 'still missing' in needs.message(c_, {}) and 'get-it' in needs.message(c_, {})
+needs.choose('no', ['pdf'], c_); assert 'get-it' not in needs.message(c_, {}); tools.TOOLS = had_
+nd('yes', 'jev'); assert 'no key' in nd().stdout and 'judge.py' not in nd().stdout
+on_ = nd(key='SECRETKEY').stdout; assert 'judge.py' in on_ and 'SECRETKEY' not in on_
+assert nd('a', '--request', 'b', f='judge.py').stdout.startswith('ASK: no TypeSafe key')
+nd('again'); assert 'jev:' in nd().stdout
+(box2 / 'choices.json').write_text('broken'); assert 'jev:' in nd().stdout
+ready.main([str(k), '--apply', '--no-jev']); assert 'jev:' not in nd().stdout
+ready.main([str(k), '--apply', '--jev']); assert needs.choices(box2 / 'choices.json')['jev'] == 'yes'
+import builtins; said_ = iter(['y', 'n'] + [''] * 9); keep_ = builtins.input; builtins.input = lambda *_: next(said_)
+(box2 / 'choices.json').unlink(); config.where().unlink(); ready.interview(box2 / 'choices.json'); builtins.input = keep_
+assert needs.choices(box2 / 'choices.json').get('jev') == 'yes' and len(needs.choices(box2 / 'choices.json')) <= 2, 'Enter means later, not yes'
+# the config: one key and one set of answers for every project, private, never shown
+K_ = 'sk_test_0123456789abcdef'
+assert nd('key').returncode and nd('key', '--from-env').returncode and nd('key', '--from-env', key='short').returncode and not config.key({})
+r_ = nd('key', '--from-env', key=K_); assert r_.returncode == 0 and K_ not in r_.stdout + r_.stderr and config.key({}) == K_
+assert config.where().stat().st_mode & 0o777 == 0o600 and config.key({'TYPESAFE_API_KEY': 'other'}) == 'other'
+assert 'judge.py' in nd().stdout and K_ not in nd().stdout, 'the kept key turns Jev on'
+k3 = Path(tempfile.mkdtemp()); ready.main([str(k3), '--apply']); assert needs.choices(k3 / '.200iq/choices.json')['jev'] == 'yes', 'a new project asked again'
+assert all(K_ not in f.read_text() for p in (k, k3) for f in p.rglob('*') if f.is_file()), 'the key got into a project'
+needs.choose('no', ['jev'], k3 / '.200iq/choices.json'); assert needs.choices(box2 / 'choices.json')['jev'] == 'yes', 'one project changed another'
+assert nd('key', '--remove').returncode == 0 and not config.key({}) and config.answers()
+config.where().write_text('broken'); config.save(answers={}); assert config.where().with_suffix('.damaged').exists() and config.load() == {'answers': {}}
+config.where().unlink()
+ready.main([str(k), '--remove']); assert not box2.exists()
 sent = []
 def fake(p):
     def open_(r, timeout): sent.append(json.loads(r.data)); return contextlib.closing(io.BytesIO(json.dumps({'answers': {n: {'type': 'noul', 'noul': v} for n, v in p.items()}}).encode()))
