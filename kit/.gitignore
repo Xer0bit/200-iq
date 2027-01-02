@@ -1,0 +1,5 @@
+budget.json
+brain.json
+*.tmp
+.lock
+__pycache__/

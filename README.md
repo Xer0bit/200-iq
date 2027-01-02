@@ -6,7 +6,7 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 2,300 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 2,500 words of plain text, for any agent that writes, plans, decides or codes.
 
 ## Same task, two ways of thinking
 
@@ -48,14 +48,19 @@ python3 200-iq/kit/ready.py ~/my-project --apply    # adds it to that project
 python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own text and settings stay
 ```
 
-| What you get | How it works |
-|---|---|
-| **A brain per project** | The agent saves what it learns in `.200iq/brain.json` and sees it next session. It refuses things that look like passwords, stays out of git, and is kept when you remove the setup. |
-| **Look before "done"** | Claude Code only: the agent is sent back once if it changed code or a page and never ran or looked at it. |
-| **Files only when needed** | Screens, research, code that changes real data, and using tools, skills and helpers. |
-| **Optional second opinion** | `--apply --jev` asks [Jev](https://docs.typesafe.ai) before deleting, sending or paying. It needs `TYPESAFE_API_KEY` and sends the planned action and your request to TypeSafe. Off unless you ask for it. |
+| What you get | How it works | Agent |
+|---|---|---|
+| **Agree before making** | Nothing new is created until the agent has shown what "done" means, what it needs from you, and you have answered. Say "just build it" to skip. | Claude Code |
+| **Real pictures** | Drawing real things out of shapes is blocked, unless you ask for a drawing, icon or chart. | Claude Code |
+| **Safety** | `sudo`, system installs and scripts piped from the internet are blocked. Deleting outside the project, force pushing and global installs ask you first. `--sandbox` also turns on Claude Code's own sandbox. | Claude Code |
+| **Budget** | At most 3 helpers, 20 searches or pages and 3 runs of one command per request. Change it in `.200iq/limits.json`. | Claude Code |
+| **Research first** | A new file that depends on outside facts waits until something was searched. | Claude Code |
+| **Look before "done"** | The agent is sent back once if it changed code or a page and never ran or looked at it. | Claude Code |
+| **A brain per project** | Lessons are kept in `.200iq/brain.json`, shown again next session, never passwords, and kept when you remove the setup. | Both (OpenCode reads it when told) |
+| **Right tool for the job** | It is told to find a good free tool, ask you once, install it itself without `sudo`, and try it. | Both |
+| **Optional second opinion** | `--apply --jev` asks [Jev](https://docs.typesafe.ai) before deleting, sending or paying. It needs `TYPESAFE_API_KEY` and sends the planned action and your request to TypeSafe. | Both |
 
-**What has been tested.** On three questions about the user's own files (a price rise, a new hire, a delivery round), Claude Haiku 5.5 and Sonnet 5.6 got 21 of 21 right with an early version of the setup and 14 of 21 without, using more time and tokens. On a question the model already handles well (an import charge) it made no difference. It has **not** had the full exam below, page design is not proven, and OpenCode gets the text only. It needs `python3` and a Mac or Linux.
+**What has been tested.** The checks have code tests, including cases that must not trigger. Live runs saw an agent ask before making a poster, be refused a system install, and be held to three helpers. An early version got 21 of 21 questions about the user's own files right against 14 of 21 without; the setup has changed a lot since and that has **not** been measured again. It uses more tokens than the agent alone. The checks are keyword and log rules, so they can miss things or stop something harmless. OpenCode gets the text only. It needs `python3` and a Mac or Linux.
 
 ## How it thinks
 
@@ -69,7 +74,7 @@ python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own tex
 | Claude Haiku 5.5 | 30 of 40 | **38 of 40** |
 | Claude Sonnet 5.6 | 14 of 16 | **16 of 16** |
 
-Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); the research section added since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
+Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); what was added to the text since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
 
 **Which setup?** Haiku 5.5 for everyday work; Sonnet 5.6 where a mistake is costly (only two runs of each job). Other agents are not ranked yet: OpenCode's free models hit their usage limit.
 <!-- /models -->
@@ -124,7 +129,7 @@ It shows only where the skill is on. It reads the session's own commands and the
 | File | Job |
 |---|---|
 | `kit/` | The full setup: installer, brain, checks, and the files read on demand. Tests: `cd kit && python3 test_kit.py` |
-| `skills/200-iq/SKILL.md` | The way of working, about 2,300 words |
+| `skills/200-iq/SKILL.md` | The way of working, about 2,500 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |

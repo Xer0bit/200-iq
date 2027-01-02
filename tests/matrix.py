@@ -63,7 +63,7 @@ page = f'''
   </dl></div>
 '''
 md = '\n| Model, in Claude Code | Without | With 200 IQ |\n|---|---|---|\n' + ''.join(f"| {x['model']} | {of(x['without']['runs'])} | **{of(x['with']['runs'])}** |\n" for x in b['setups']) + f"""
-Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); the research section added since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
+Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); what was added to the text since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
 
 **Which setup?** Haiku 5.5 for everyday work; Sonnet 5.6 where a mistake is costly (only two runs of each job). Other agents are not ranked yet: OpenCode's free models hit their usage limit.
 """
