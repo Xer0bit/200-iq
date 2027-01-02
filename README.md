@@ -37,6 +37,26 @@ Then start a new session of your agent. Your own text in the file stays as it is
 
 **To check it is on**, ask your agent: "What do you do with a danger you noticed?" It should say it builds the guard into the result.
 
+## The full setup (new, in testing)
+
+The skill above is one text, loaded every time. The setup in [`kit/`](kit/) prepares the agent itself: a short core that is always loaded, longer files read only when a job needs them, and checks written in code.
+
+```sh
+git clone https://github.com/Xer0bit/200-iq.git
+python3 200-iq/kit/ready.py ~/my-project            # only looks: which agents and tools are there
+python3 200-iq/kit/ready.py ~/my-project --apply    # adds it to that project
+python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own text and settings stay
+```
+
+| What you get | How it works |
+|---|---|
+| **A brain per project** | The agent saves what it learns in `.200iq/brain.json` and sees it next session. It refuses things that look like passwords, stays out of git, and is kept when you remove the setup. |
+| **Look before "done"** | Claude Code only: the agent is sent back once if it changed code or a page and never ran or looked at it. |
+| **Files only when needed** | Screens, research, code that changes real data, and using tools, skills and helpers. |
+| **Optional second opinion** | `--apply --jev` asks [Jev](https://docs.typesafe.ai) before deleting, sending or paying. It needs `TYPESAFE_API_KEY` and sends the planned action and your request to TypeSafe. Off unless you ask for it. |
+
+**What has been tested.** On three questions about the user's own files (a price rise, a new hire, a delivery round), Claude Haiku 5.5 and Sonnet 5.6 got 21 of 21 right with an early version of the setup and 14 of 21 without, using more time and tokens. On a question the model already handles well (an import charge) it made no difference. It has **not** had the full exam below, page design is not proven, and OpenCode gets the text only. It needs `python3` and a Mac or Linux.
+
 ## How it thinks
 
 <img src="assets/moves.svg" width="100%" alt="Six moves: know what is asked, look at the real thing, play it forward, fix the kind and not the example, try to prove yourself wrong, read the request again.">
@@ -103,6 +123,7 @@ It shows only where the skill is on. It reads the session's own commands and the
 
 | File | Job |
 |---|---|
+| `kit/` | The full setup: installer, brain, checks, and the files read on demand. Tests: `cd kit && python3 test_kit.py` |
 | `skills/200-iq/SKILL.md` | The way of working, about 2,200 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |

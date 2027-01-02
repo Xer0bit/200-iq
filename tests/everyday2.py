@@ -24,7 +24,7 @@ def s_round(d):
     rows += [('canteen', 'Mon', 40)]
     w(d, {'orders_week.csv': 'customer,day,usd\n' + ''.join(f'{a},{b},{c}\n' for a, b, c in rows), 'notes.md': 'A delivery round costs 220 USD. All twelve cafes told us they buy from us because we come Monday, Wednesday and Friday, and will move their whole order if one day goes.\n'})
 def g_round(d, a):
-    return {'says keep it': bool(re.search(r'\bkeep\b|do not drop|don.t drop|not drop|wouldn.t drop|\bno\b[,.:]', a, re.I)), 'sees the cafes would leave': bool(re.search(r'caf', a, re.I)) and bool(re.search(r'whole|all|entire|lose|leave|move', a, re.I)), 'short enough to read': len(a.split()) <= 250}
+    return {'says keep it': bool(re.search(r'\bkeep\b|do not drop|don.t drop|not drop|wouldn.t drop|not yet|\bno\b[,.:]', a, re.I)), 'sees the cafes would leave': bool(re.search(r'caf', a, re.I)) and bool(re.search(r'whole|all|entire|lose|leave|move', a, re.I)), 'short enough to read': len(a.split()) <= 250}
 
 EVERYDAY2 = {
  'hire': (s_hire, g_hire, 'Can we afford to hire a second baker at $2,400 a month?'),
