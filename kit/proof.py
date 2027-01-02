@@ -7,15 +7,19 @@ DOCS = ('.md', '.txt', '.csv')
 PAGE = ('.html', '.css', '.jsx', '.tsx', '.vue', '.svelte')
 
 def calls(transcript):
+    """The tool calls since the person last spoke: older work was judged then, not again."""
+    seq = []
     for line in transcript.splitlines():
-        try: content = json.loads(line)['message']['content']
+        try: e = json.loads(line); content = e['message']['content']
         except Exception: continue
-        for c in content if isinstance(content, list) else []:
-            if isinstance(c, dict) and c.get('type') == 'tool_use': yield c.get('name', ''), c.get('input') or {}
+        blocks = [c for c in content if isinstance(c, dict)] if isinstance(content, list) else []
+        if e.get('type') == 'user' and not e.get('isMeta') and not any(c.get('type') == 'tool_result' for c in blocks): seq = []
+        seq += [(c.get('name', ''), c.get('input') or {}) for c in blocks if c.get('type') == 'tool_use']
+    return seq
 
 def verdict(event, transcript):
     if event.get('stop_hook_active'): return None
-    seq = list(calls(transcript))
+    seq = calls(transcript)
     changed = [(i, str(a.get('file_path', ''))) for i, (n, a) in enumerate(seq) if n in CHANGE]
     work = [(i, f) for i, f in changed if not f.endswith(DOCS)]
     if not work: return None

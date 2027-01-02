@@ -29,6 +29,11 @@ assert v(use('Agent', prompt='judge mine.png'), use('Edit', file_path='a.html'),
 assert not v(use('Write', file_path='notes.md')) and not v(use('Read', file_path='a.py'))
 assert not v(use('Write', file_path='a.py'), stop_hook_active=True)
 assert not v('not json', '{"message": "text"}')
+said = lambda t, **k: json.dumps({'type': 'user', 'message': {'content': t}, **k})
+result = json.dumps({'type': 'user', 'message': {'content': [{'type': 'tool_result', 'content': 'ok'}]}})
+assert not v(said('fix it'), use('Write', file_path='a.py'), said('and what is X?')), 'an older request must not be judged again'
+assert v(said('fix it'), use('Write', file_path='a.py'), result), 'a tool result is not the person speaking'
+assert v(said('fix it'), use('Write', file_path='a.py'), said('hook feedback', isMeta=True)), 'a hook message is not the person speaking'
 # the brain: learn, repeat, replace, refuse, keep on remove
 import shutil
 box = Path(tempfile.mkdtemp()); shutil.copy('brain.py', box / 'brain.py')
