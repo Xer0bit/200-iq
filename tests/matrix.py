@@ -49,7 +49,7 @@ o = b['opencode']
 h, s = b['setups']
 page = f'''
   <div class="claim"><h2>Same question, two answers.</h2>
-    <p>Eight everyday jobs, checked by code, with the text you install today. Every square below is one run; a red outline is a miss.</p></div>
+    <p>Eight everyday jobs, checked by code, on the version before the latest (commit bc94c1b). Every square below is one run; a red outline is a miss.</p></div>
   <div class="board">{board}
   </div>
   <p class="fine">Five of the eight jobs were used while writing the skill; three were not. A run counts as right when its checks pass, whatever its length. Measured 1 January 2027.</p>
@@ -63,7 +63,7 @@ page = f'''
   </dl></div>
 '''
 md = '\n| Model, in Claude Code | Without | With 200 IQ |\n|---|---|---|\n' + ''.join(f"| {x['model']} | {of(x['without']['runs'])} | **{of(x['with']['runs'])}** |\n" for x in b['setups']) + f"""
-Eight everyday jobs, measured 1 January 2027 on the text you install today. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
+Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); the research section added since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
 
 **Which setup?** Haiku 5.5 for everyday work; Sonnet 5.6 where a mistake is costly (only two runs of each job). Other agents are not ranked yet: OpenCode's free models hit their usage limit.
 """

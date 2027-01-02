@@ -6,7 +6,7 @@ You know how this goes. You load your agent up with skills, rules and context. I
 
 It wasn't being lazy. Somewhere between the tenth rule and the twentieth file it lost the thread.
 
-**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 2,200 words of plain text, for any agent that writes, plans, decides or codes.
+**200 IQ starts the way a good colleague does.** First the agent settles who this is for and what finished looks like, and writes down everything you asked. What sounds logical, and what it remembers, counts as a guess until it has checked it. Before it hands anything back, it reads your request again. It is about 2,300 words of plain text, for any agent that writes, plans, decides or codes.
 
 ## Same task, two ways of thinking
 
@@ -69,7 +69,7 @@ python3 200-iq/kit/ready.py ~/my-project --remove   # takes it out; your own tex
 | Claude Haiku 5.5 | 30 of 40 | **38 of 40** |
 | Claude Sonnet 5.6 | 14 of 16 | **16 of 16** |
 
-Eight everyday jobs, measured 1 January 2027 on the text you install today. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
+Eight everyday jobs, measured 1 January 2027 on the version before the latest ([commit bc94c1b](https://github.com/Xer0bit/200-iq/commit/bc94c1b)); the research section added since is not measured. Five of them were used while writing it. Real answers side by side are on [the page](https://xer0bit.github.io/200-iq/#benchmark).
 
 **Which setup?** Haiku 5.5 for everyday work; Sonnet 5.6 where a mistake is costly (only two runs of each job). Other agents are not ranked yet: OpenCode's free models hit their usage limit.
 <!-- /models -->
@@ -124,7 +124,7 @@ It shows only where the skill is on. It reads the session's own commands and the
 | File | Job |
 |---|---|
 | `kit/` | The full setup: installer, brain, checks, and the files read on demand. Tests: `cd kit && python3 test_kit.py` |
-| `skills/200-iq/SKILL.md` | The way of working, about 2,200 words |
+| `skills/200-iq/SKILL.md` | The way of working, about 2,300 words |
 | `skills/200-iq/references/tools.md` | Which tool settles which doubt: running it, web search, documentation server, browser; how to research and how to brief a helper agent |
 | `install.sh` | Adds, updates or removes the skill in your agent's instruction file |
 | `band/` | The row above the prompt, optional |
